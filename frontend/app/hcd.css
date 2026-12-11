@@ -1,0 +1,153 @@
+/* Phase 7.5.4F shared foundations. Intentionally scoped to existing page types. */
+:root{--nestly-content:1200px;--nestly-radius:12px;--nestly-shadow:0 4px 16px rgb(36 32 61 / 6%)}
+body{font-size:15px;line-height:1.55}
+.nestly-header .nestly-header-inner{min-height:60px;padding-block:7px;gap:16px}
+.nestly-header .nestly-header-logo{width:104px}
+.nestly-header .nestly-nav{gap:20px}
+.nestly-header .nestly-nav a{font-size:14px}
+.nestly-header .nestly-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.nestly-bottom-nav a{font-size:11px;gap:4px}
+.nestly-bottom-nav a[aria-current=page] svg{background:color-mix(in srgb,var(--nestly-primary) 12%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--nestly-primary) 12%,transparent);border-radius:3px}
+main.store{max-width:1040px;margin:24px auto;padding:24px;min-width:0}
+main.store h1{font-size:32px;line-height:1.18;letter-spacing:-.025em;margin:0 0 16px}
+main.store h2{font-size:22px;line-height:1.25;letter-spacing:-.015em}
+main.store h3{font-size:17px}
+main.store article{padding:16px;border-radius:12px;margin:12px 0;min-width:0}
+main.store label{font-size:14px;font-weight:700;margin:12px 0}
+main.store input:not([type=checkbox]):not([type=radio]),main.store select,main.store textarea{font-size:16px;min-height:44px;border-radius:9px}
+main.store button,.document-link{border-radius:10px;font-size:14px;font-weight:700}
+.flagship .shop-section{padding-block:48px}
+.flagship .flagship-hero{min-height:0;padding-block:38px;gap:32px}
+.flagship .flagship-copy h1{font-size:clamp(40px,4.6vw,56px);letter-spacing:-.045em;line-height:1.08;margin:18px 0}
+.flagship .flagship-copy>p{font-size:16px;line-height:1.6}
+.flagship .shop-section-heading h2,.flagship .flagship-family-copy h2,.flagship .flagship-request h2,.flagship .flagship-install h2{font-size:clamp(24px,3vw,36px);line-height:1.18}
+.flagship .flagship-category{min-height:250px;border-radius:16px}
+.flagship .collection-eats,.flagship .collection-care{min-height:320px}
+.flagship .collection-copy{padding:22px}
+.flagship .collection-copy h3{font-size:25px;line-height:1.18}
+.flagship .collection-eats h3{font-size:30px}
+.shop-button{min-height:46px;padding:11px 18px;gap:12px}
+.student-home .student-welcome{padding-block:24px;gap:30px}
+.student-home .student-welcome h1{font-size:clamp(27px,3.1vw,38px);letter-spacing:-.025em;margin:12px 0}
+.student-home .student-welcome-photo{min-height:280px;border-radius:16px}
+.student-home .student-welcome-photo strong{font-size:27px;margin:8px 0 14px}
+.student-home .student-welcome-photo>span{padding:22px}
+.student-home .student-search{margin:16px 0 10px;box-shadow:none}
+.student-home .student-search input{font-size:16px}
+.student-home .student-quick-links a{font-size:13px;min-height:44px}
+.student-home .student-verticals{padding-block:12px;gap:12px}
+.student-home .student-verticals a{border-bottom:0;border-radius:12px;background:var(--nestly-surface);padding:9px}
+.student-home .student-verticals strong{font-size:14px}
+.student-home .student-orders h2,.student-home .student-story h2{font-size:24px;letter-spacing:-.02em}
+.student-account .account-editorial{min-height:420px}
+.student-account .account-editorial h1{font-size:34px}
+.student-account .account-content h2{font-size:28px}
+.student-account .account-content input{font-size:16px;min-height:44px}
+.commerce-hero .commerce-hero-copy h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.025em;margin:12px 0}
+.commerce-hero .commerce-hero-art{height:clamp(180px,26vw,300px)}
+.commerce-catalogue .commerce-catalogue-heading h2,.commerce-checkout .commerce-checkout-title h2{font-size:25px}
+.commerce-product-grid .commerce-product h3{font-size:16px}
+.commerce-product-grid .commerce-product>p{font-size:13px;line-height:1.5}
+.commerce-product-grid .commerce-product-meta{font-size:12px}
+.commerce-product-grid .commerce-product-image,.commerce-product-grid .shop-product-photo{border-radius:12px}
+.commerce-product-grid .commerce-product-price button{gap:8px;font-size:13px}
+.commerce-detail .commerce-product-detail h1{font-size:clamp(26px,3vw,36px)}
+.commerce-search input{font-size:16px}
+.commerce-checkout{border-radius:14px}
+@media(max-width:760px){
+ .nestly-header .nestly-header-inner{gap:10px;min-height:56px}
+ main.store{margin:8px auto;padding:16px}
+ main.store h1{font-size:26px}
+ main.store h2{font-size:20px}
+ main.store article{padding:14px}
+ .flagship .shop-section{padding:28px 18px}
+ .flagship .flagship-hero{gap:18px;padding-block:24px}
+ .flagship .flagship-copy h1{font-size:36px}
+ .flagship .flagship-copy>p{font-size:15px;margin-bottom:18px}
+ .flagship .flagship-category-grid{gap:10px}
+ .flagship .flagship-category{min-height:230px}
+ .flagship .collection-eats,.flagship .collection-care{min-height:250px}
+ .flagship .collection-copy{padding:15px}
+ .flagship .collection-copy h3{font-size:20px}
+ .flagship .collection-eats h3{font-size:25px}
+ .flagship .flagship-request{width:calc(100% - 36px);margin-bottom:28px}
+ .student-home .student-welcome{padding:18px 16px 8px;gap:14px}
+ .student-home .student-welcome h1{font-size:28px}
+ .student-home .student-welcome-photo{min-height:180px}
+ .student-home .student-welcome-photo strong{font-size:23px}
+ .student-home .student-welcome-photo>span{padding:16px}
+ .student-home .student-verticals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:12px 16px;overflow:visible}
+ .student-home .student-verticals a{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;padding:6px 2px;gap:5px}
+ .student-home .student-verticals img{width:100%;height:auto;aspect-ratio:1;max-width:58px;border-radius:9px}
+ .student-home .student-verticals a>span{font-size:10px;line-height:1.25}
+ .student-home .student-verticals strong{font-size:11px;margin-top:0;overflow-wrap:anywhere}
+ .student-home .student-story>img{height:190px}
+ .student-account{padding-inline:16px}
+ .student-account .account-editorial{min-height:190px}
+ .student-account .account-editorial h1{font-size:26px}
+ .student-account .account-content{padding:22px 18px}
+ .student-account .account-content h2{font-size:24px}
+ .commerce-hero .commerce-hero-copy h1{font-size:30px}
+ .commerce-hero .commerce-hero-art{height:180px}
+ .commerce-catalogue .commerce-catalogue-heading h2,.commerce-checkout .commerce-checkout-title h2{font-size:22px}
+ .commerce-product-grid .commerce-product h3{font-size:15px}
+ .commerce-product-grid .commerce-product-meta{font-size:11px}
+ .commerce-product-grid .commerce-product-price button{padding-inline:10px}
+ .commerce-detail .commerce-product-detail h1{font-size:27px}
+}
+
+/* Nestly's consumer navigation, campus discovery and shopping hierarchy. */
+.nestly-header .nestly-header-inner{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));gap:14px}
+.hcd-header-tools{display:flex;align-items:center;gap:8px}
+.hcd-header-cart{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--nestly-lilac);border-radius:12px;padding:0 10px;color:var(--nestly-primary);text-decoration:none;font-size:13px;font-weight:800}
+.hcd-header-cart[aria-current=page]{background:color-mix(in srgb,var(--nestly-primary) 10%,var(--nestly-surface));border-color:var(--nestly-control-border)}
+.hcd-cart-count{min-width:20px;padding:2px 4px;border-radius:99px;text-align:center;background:var(--nestly-primary);color:var(--nestly-on-primary);font-size:11px}
+.nestly-mobile-menu .hcd-menu-feature{display:flex;justify-content:space-between;background:var(--nestly-eats-surface);color:var(--nestly-eats);border-radius:14px;margin:6px 0 10px;padding:13px 16px}
+.hcd-menu-feature small,.hcd-menu-feature strong{display:block}
+.hcd-menu-feature small{font-size:10px;letter-spacing:.11em;margin-bottom:3px}
+.hcd-menu-feature strong{font-size:20px}
+.hcd-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.hcd-menu-grid a{padding-inline:10px;border-radius:9px;background:color-mix(in srgb,var(--nestly-mist) 66%,var(--nestly-surface))}
+.nestly-bottom-nav a[aria-current=page]{background:color-mix(in srgb,var(--nestly-primary) 9%,var(--nestly-surface));border-radius:11px}
+.nestly-bottom-nav a[aria-current=page] svg{box-shadow:none;background:none}
+.flagship .flagship-copy .hcd-hero-hint{font-size:13px;color:var(--nestly-muted);max-width:42ch;margin:13px 0 0}
+.flagship .hcd-collection-dock{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 14px;width:min(calc(100% - 40px),1080px);background:var(--nestly-surface);border:1px solid var(--nestly-lilac);border-radius:18px;padding:18px 24px}
+.hcd-collection-dock strong{display:block;font-size:18px;margin-top:3px}
+.hcd-collection-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;min-width:0}
+.hcd-collection-items a{min-width:0;display:grid;gap:6px;justify-items:center;padding:8px 12px;border-radius:13px;background:var(--section-surface,var(--nestly-mist));color:var(--section-accent,var(--nestly-primary));font-size:13px;font-weight:800;text-decoration:none}
+.hcd-collection-items img{width:38px;max-width:100%;aspect-ratio:1;height:auto;border-radius:9px;object-fit:cover}
+.flagship .flagship-discovery{padding-block:24px 32px}
+.flagship .flagship-collections{border-top:1px solid var(--nestly-lilac)}
+.hcd-campus-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--nestly-primary);font-weight:800;background:var(--nestly-surface);border:1px solid var(--nestly-lilac);border-radius:12px;padding:7px 11px}
+.hcd-campus-pill span{overflow-wrap:anywhere}
+.student-home .hcd-home-aisles{padding-block:18px 24px}
+.hcd-home-aisles h2{margin:4px 0 12px;font-size:22px}
+.hcd-home-aisles .student-verticals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+.hcd-home-aisles .student-verticals a{min-width:0;background:var(--section-surface,var(--nestly-surface));color:var(--section-accent,var(--nestly-primary));gap:8px}
+.hcd-home-aisles .student-verticals img{max-width:54px;object-fit:cover;aspect-ratio:1;border-radius:10px}
+.student-home .student-welcome-photo>span small{font-weight:800;letter-spacing:.13em}
+@media(max-width:800px){
+ .hcd-cart-caption{display:none}
+ .nestly-bottom-nav{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .nestly-bottom-nav a{flex:1}
+ .nestly-header .nestly-header-logo{width:96px}
+}
+@media(max-width:760px){
+ .flagship .flagship-copy .flagship-actions{display:flex;flex-direction:row;align-items:center;gap:8px 12px;flex-wrap:wrap}
+ .flagship .hcd-collection-dock{display:grid;width:calc(100% - 32px);padding:12px;gap:10px}
+ .hcd-collection-items{gap:4px}
+ .hcd-collection-items a{padding:6px 2px;font-size:11px;overflow-wrap:anywhere;text-align:center}
+ .hcd-collection-items img{width:34px}
+ .student-home .hcd-home-aisles{padding:12px 16px 14px}
+ .hcd-home-aisles .student-verticals a{gap:4px}
+}
+
+/* Let the search rail shrink below the intrinsic widths of its three actions. */
+.student-home .student-welcome{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.student-home .hcd-home-search{min-width:0}
+.student-home .student-search button{flex-shrink:0}
+@media(max-width:760px){.student-home .student-welcome{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+ .hcd-header-cart{position:relative;width:44px;padding:0;flex:none}
+ .hcd-cart-count{position:absolute;top:1px;inset-inline-end:1px;line-height:1;min-width:15px;padding:3px;box-shadow:0 0 0 1px var(--nestly-surface)}
+}

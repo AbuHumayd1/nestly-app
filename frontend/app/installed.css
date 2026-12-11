@@ -1,0 +1,56 @@
+.nestly-launch-splash{display:none}
+html[data-nestly-launching="true"] .nestly-launch-splash{position:fixed;inset:0;z-index:100;background:#321B48;color:#FAF6F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;animation:nestly-launch-in .2s ease-out;pointer-events:none}
+.nestly-launch-splash img{width:min(72vw,300px);height:auto}
+.nestly-launch-splash span{font-size:15px;letter-spacing:.02em}
+@keyframes nestly-launch-in{from{opacity:.75}to{opacity:1}}
+
+/* A native-feeling welcome: image, one message, and one primary action. */
+.nestly-onboarding{border:0;padding:0;width:min(calc(100% - 32px),520px);max-height:calc(100dvh - 32px);max-width:100%;background:var(--nestly-surface);color:var(--nestly-ink);border-radius:22px;overflow:auto}
+.nestly-onboarding::backdrop{background:#211b25a8}
+.nestly-onboarding-inner{padding:18px 22px 24px;display:grid;gap:18px}
+.nestly-onboarding-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nestly-onboarding-top img{width:118px;height:auto}
+:root[data-theme="dark"] .nestly-onboarding-top img{content:url('/brand/nestly-logo-dark.png')}
+.nestly-onboarding-photo{height:clamp(168px,37dvh,320px);overflow:hidden;border-radius:16px}
+.nestly-onboarding-photo picture,.nestly-onboarding-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.nestly-onboarding-copy h1{font-size:clamp(26px,6vw,34px);line-height:1.14;letter-spacing:-.03em;margin:16px 0 8px;text-wrap:balance}
+.nestly-onboarding-copy h1:focus{outline:none}
+.nestly-onboarding-copy p{font-size:16px;line-height:1.5;margin:0;color:var(--nestly-muted);max-width:36ch}
+.nestly-onboarding-step{display:flex;align-items:center;gap:6px}
+.nestly-onboarding-step span{width:7px;height:7px;border-radius:20px;background:var(--nestly-control-border)}
+.nestly-onboarding-step span[data-current=true]{width:20px;background:var(--nestly-primary)}
+.nestly-onboarding-actions{display:flex;gap:12px;margin-top:4px}
+.nestly-onboarding button{min-height:48px;padding:10px 16px;border:1px solid var(--nestly-control-border);border-radius:12px;background:var(--nestly-surface);color:var(--nestly-ink);font-size:15px;font-weight:700;cursor:pointer}
+.nestly-onboarding button:focus-visible{outline:3px solid var(--nestly-primary);outline-offset:3px}
+.nestly-onboarding .nestly-onboarding-skip{min-width:44px;padding-inline:4px;border:0;color:var(--nestly-primary);background:transparent}
+.nestly-onboarding .nestly-onboarding-next{flex:1;background:var(--nestly-primary);color:var(--nestly-on-primary);border-color:var(--nestly-primary)}
+@media(max-width:520px){
+ .nestly-onboarding{inset:0;max-height:100dvh;max-width:100%;height:100dvh;width:100%;margin:0;border-radius:0}
+ .nestly-onboarding-inner{min-height:100%;grid-template-rows:auto auto 1fr auto;padding:calc(12px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px))}
+ .nestly-onboarding-photo{height:clamp(150px,49dvh,400px)}
+ .nestly-onboarding-copy h1{margin-top:13px}
+}
+@media(max-height:560px){
+ .nestly-onboarding-inner{gap:10px;padding-block:8px 12px}
+ .nestly-onboarding-photo{height:clamp(98px,32dvh,180px)}
+ .nestly-onboarding-copy h1{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.nestly-launch-splash{animation:none!important}}
+
+/* Deliberate document launch; no network dependency or replay on SPA navigation. */
+html[data-nestly-launching="true"] .nestly-launch-splash{z-index:2147483647;pointer-events:auto;background:radial-gradient(ellipse at 100% 0%,#55356d 0%,transparent 48%),radial-gradient(ellipse at 0% 100%,#472960 0%,transparent 50%),#321B48;overflow:hidden;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.nestly-launch-brand{display:grid;justify-items:center;gap:20px;text-align:center}
+.nestly-launch-brand img{width:min(58vw,250px);height:auto}
+.nestly-launch-brand span{font-size:16px;color:#E5D4F3}
+.nestly-launch-foot{position:absolute;bottom:calc(9vh + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:20px}
+.nestly-launch-foot i{display:block;width:76px;height:4px;border-radius:8px;background:#E5D4F344;overflow:hidden}
+.nestly-launch-foot i:after{content:"";display:block;width:32px;height:4px;background:#FF9855;border-radius:8px;animation:nestly-progress 1.15s ease-in-out infinite alternate}
+.nestly-launch-foot small{font-size:10px;letter-spacing:.17em;color:#E5D4F3}
+@keyframes nestly-progress{from{transform:translateX(0)}to{transform:translateX(44px)}}
+@media(prefers-reduced-motion:reduce){.nestly-launch-foot i:after{animation:none}}
+
+/* Do not expose controls under the installed launch overlay to pointer or keyboard. */
+html[data-nestly-launching="true"] .nestly-app-layer{visibility:hidden}
+
+/* Preserve the approved launch artwork and launch/onboarding typography. */
+.nestly-launch-splash,.nestly-onboarding,.nestly-onboarding button{font-family:Lato,system-ui,sans-serif}

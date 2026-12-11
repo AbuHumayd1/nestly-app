@@ -1,0 +1,160 @@
+[
+  {
+    "path": "backend/finance/assets/fonts/Lato-Bold.ttf",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "backend/finance/assets/fonts/Lato-Heavy.ttf",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "backend/finance/assets/fonts/Lato-Regular.ttf",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "backend/finance/assets/nestly-logo.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "backend/finance/assets/nestly-symbol.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/brand/fonts/Inter-latin-ext.woff2",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "frontend/public/brand/fonts/Inter-latin.woff2",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "frontend/public/brand/fonts/Lato-Bold.ttf",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "frontend/public/brand/fonts/Lato-Heavy.ttf",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "frontend/public/brand/fonts/Lato-Regular.ttf",
+    "rights": "SIL Open Font License; bundled original notices retained"
+  },
+  {
+    "path": "frontend/public/brand/nestly-logo-dark.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/brand/nestly-logo.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/brand/nestly-symbol-dark.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/brand/nestly-symbol.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/icons/192.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/icons/512.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/icons/apple-touch-icon.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/icons/maskable.png",
+    "rights": "Nestly proprietary; owner publication approval required",
+    "pixel_geometry_preserved": true
+  },
+  {
+    "path": "frontend/public/brand/campaign/academic-384.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/academic-960.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/academic.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/care-384.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/care-960.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/care.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/eats-384.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/eats-960.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/eats.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/essentials-384.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/essentials-960.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/essentials.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/hero-1280.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/hero-800.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/packs-384.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/packs-960.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/campaign/packs.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/hero-left.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  },
+  {
+    "path": "frontend/public/brand/hero-right.svg",
+    "rights": "Original neutral SVG; Nestly proprietary notice"
+  }
+]

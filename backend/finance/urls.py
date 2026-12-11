@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views,documents
+from . import refund_views as refunds, community_views as community
+urlpatterns=[
+ path("refunds/",refunds.Refunds.as_view()),
+ path("refunds/<int:pk>/",refunds.RefundReview.as_view()),
+ path("refunds/<int:pk>/receipt.pdf",refunds.RefundDocument.as_view()),
+ path("campuses/<slug:slug>/ledger/",refunds.Ledger.as_view()),
+ path("campuses/<slug:slug>/finance/<str:kind>.pdf",refunds.LedgerDocument.as_view()),
+ path("sponsorships/",community.Sponsorships.as_view()),
+ path("sponsorships/statement.pdf",community.SponsorStatement.as_view()),
+ path("sponsorships/<int:pk>/",community.SponsorshipAction.as_view()),
+ path("rewards/",community.Rewards.as_view()),
+ path("rewards/report.pdf",community.RewardsReport.as_view()),
+ path("ambassadors/",community.Ambassadors.as_view()),
+ path("ambassadors/report.pdf",community.AmbassadorReport.as_view()),
+ path("orders/<uuid:pk>/documents/<str:kind>.pdf",documents.OrderDocument.as_view()),
+ path("orders/<uuid:pk>/verify-receipt/",documents.VerifyReceipt.as_view(),name="verify-receipt"),
+ path("deliveries/<int:pk>/confirmation.pdf",documents.DeliveryDocument.as_view()),
+ path("settlements/report.pdf",documents.SettlementReport.as_view()),
+ path("settlements/<int:pk>/statement.pdf",documents.SettlementDocument.as_view()),
+ path("campuses/<slug:slug>/earnings/report.pdf",documents.EarningsReport.as_view()),
+ path("campuses/<slug:slug>/reconciliation/report.pdf",documents.ReconciliationReport.as_view()),
+ path("campuses/<slug:slug>/tariffs/",views.Tariffs.as_view()),
+ path("campuses/<slug:slug>/earnings/",views.Earnings.as_view()),
+ path("settlements/export/",views.ExportSettlements.as_view()),
+ path("settlements/",views.Settlements.as_view()),
+ path("campuses/<slug:slug>/settlements/generate/",views.Generate.as_view()),
+ path("settlements/<int:pk>/",views.Action.as_view()),
+]

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nestly-publication-disabled",
+  "main": "staging-worker.mjs",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {"BACKEND_ORIGIN": "https://backend.invalid"},
+  "assets": {"directory": ".open-next/assets", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none"},
+  "services": [{"binding": "WORKER_SELF_REFERENCE", "service": "nestly-publication-disabled"}],
+  "observability": {"enabled": false}
+}

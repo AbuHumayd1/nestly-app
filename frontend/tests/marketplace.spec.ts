@@ -1,0 +1,45 @@
+import {test,expect} from '@playwright/test';
+test('campus favourites and nomination',async({page})=>{
+ await page.route('**/api/v1/campuses/',r=>r.fulfill({json:{results:[{id:1,name:'Test Campus',slug:'test'}]}}));
+ await page.route('**/api/v1/campuses/test/products/?*',r=>r.fulfill({json:{count:1,next:null,results:[{id:1,name:'Rice',description:'Fresh meal',category:'eats',merchant:1,merchant_name:'Local Seller',price_kobo:125000,featured:true,image:null}]}}));
+ await page.route('**/api/v1/session/',r=>r.fulfill({json:{authenticated:true,csrf:'test'}}));
+ await page.route('**/api/v1/campuses/test/nominations/',r=>r.fulfill({status:201,json:{submitted:true}}));
+ await page.route('**/api/v1/campuses/test/tariffs/',r=>r.fulfill({json:{results:[]}}));
+ await page.route('**/api/v1/campuses/test/collection-points/',r=>r.fulfill({json:{enabled:true,results:[]}}));
+ await page.goto('/store');
+ const campus = page.getByRole('combobox',{name:'Campus',exact:true});
+ await expect(campus).toBeVisible();
+ await expect(campus.getByRole('option',{name:'Test Campus',exact:true})).toHaveCount(1);
+ await campus.selectOption('test');
+ await expect(campus).toHaveValue('test');
+ await expect(page.getByRole('heading',{name:'Rice',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Campus Favourites'}).click();
+ await expect(page.getByRole('button',{name:'Campus Favourites'})).toHaveAttribute('aria-pressed','true');
+ await page.getByText('Nominate a campus favourite',{exact:true}).click();
+ await page.getByLabel('Seller name').fill('New seller');
+ await page.getByRole('button',{name:'Nominate seller'}).click();
+ await expect(page.locator('.commerce-nomination').getByRole('status')).toHaveText('Nomination submitted.');
+});
+test('merchant can edit stock using versioned request',async({page})=>{
+ await page.route('**/api/v1/session/',r=>r.fulfill({json:{authenticated:true,csrf:'test'}}));
+ await page.route('**/api/v1/merchant/',r=>r.fulfill({json:{results:[{id:1,name:'Local Seller'}]}}));
+ const item={id:1,name:'Rice',description:'Meal',category:'eats',price_kobo:125000,stock:5,active:true,version:1,image:null};
+ await page.route('**/api/v1/merchant/1/products/?*',r=>r.fulfill({json:{results:[item],next:null}}));
+ await page.route('**/api/v1/merchant/1/products/1/',r=>{
+  const data=r.request().postDataJSON(); expect(data.version).toBe(1); expect(data.stock).toBe(9);
+  return r.fulfill({json:{...item,stock:9,version:2}});
+ });
+ await page.goto('/merchant');
+ await expect(page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('link',{name:'Catalogue'})).toHaveAttribute('aria-current','page');
+ await expect(page.getByLabel('Product name')).toHaveCount(0);
+ await page.getByRole('button',{name:'Add product'}).click();
+ await expect(page.getByLabel('Product name')).toBeFocused();
+ await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ await expect(page.getByLabel('Product name')).toHaveCount(0);
+ await page.getByRole('button',{name:'Edit Rice'}).click();
+ await expect(page.getByLabel('Product name')).toHaveValue('Rice');
+ await expect(page.getByLabel('Product name')).toBeFocused();
+ await page.getByLabel('Stock',{exact:true}).fill('9');
+ await page.getByRole('button',{name:'Save product'}).click();
+ await expect(page.getByRole('status')).toHaveText('Product saved.');
+});

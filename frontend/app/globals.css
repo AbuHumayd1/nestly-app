@@ -1,0 +1,126 @@
+/* Master brand tokens: palette changes belong here, not in page components. */
+:root {
+  color-scheme:light;
+  --nestly-aubergine:#321B48;
+  --nestly-tangerine:#FF9855;
+  --nestly-lavender:#E5D4F3;
+  --nestly-ivory:#FAF6F0;
+  --nestly-plum:#211B25;
+  --nestly-white:#FFFFFF;
+  --nestly-on-primary:#FFFFFF;
+  --nestly-control-border:#82718B;
+  --nestly-primary:#321B48;
+  --nestly-peach:#FF9855;
+  --nestly-lilac:#E5D4F3;
+  --nestly-mist:#FAF6F0;
+  --nestly-ink:#211B25;
+  --nestly-surface:#FFFFFF;
+  --nestly-muted:#665B6D;
+  --nestly-font:Inter,Lato,system-ui,sans-serif;
+  --nestly-radius:16px;
+  --nestly-pill:999px;
+  --nestly-space:8px;
+  --nestly-content:1360px;
+  --nestly-shadow:0 8px 28px rgb(36 32 61 / 8%);
+  --nestly-eats:#A92F19;
+  --nestly-eats-surface:#FFF3E5;
+  --nestly-care:#593179;
+  --nestly-care-surface:#F1E9FA;
+  --nestly-packs:#8A5035;
+  --nestly-packs-surface:#FAF1E6;
+  --nestly-essentials:#24533B;
+  --nestly-essentials-surface:#E6F4EC;
+  --nestly-academic:#23466D;
+  --nestly-academic-surface:#EEF4FC;
+}
+[data-nestly-section="eats"]{--section-accent:var(--nestly-eats);--section-surface:var(--nestly-eats-surface)}
+[data-nestly-section="care"]{--section-accent:var(--nestly-care);--section-surface:var(--nestly-care-surface)}
+[data-nestly-section="packs"]{--section-accent:var(--nestly-packs);--section-surface:var(--nestly-packs-surface)}
+[data-nestly-section="essentials"]{--section-accent:var(--nestly-essentials);--section-surface:var(--nestly-essentials-surface)}
+[data-nestly-section="academic"]{--section-accent:var(--nestly-academic);--section-surface:var(--nestly-academic-surface)}
+*{box-sizing:border-box}body{margin:0;background:var(--nestly-mist);color:var(--nestly-ink);font-family:system-ui,sans-serif}main{max-width:700px;margin:12vh auto;padding:32px}.brand{font-size:56px;font-weight:800;letter-spacing:-3px;color:var(--nestly-primary);margin:0}.brand span{color:var(--nestly-peach)}h1{font-size:clamp(24px,5vw,44px)}
+.store{max-width:1100px;margin:32px auto}.store label{display:block;margin:16px 0}.store select,.store input{display:block;width:100%;max-width:420px;padding:12px;margin-top:6px;border:1px solid var(--nestly-lilac);border-radius:10px;background:var(--nestly-surface);color:var(--nestly-ink)}.store button{padding:10px 16px;border:1px solid var(--nestly-lilac);background:var(--nestly-surface);color:var(--nestly-primary);border-radius:20px;cursor:pointer}.store button[aria-pressed=true]{background:var(--nestly-primary);color:var(--nestly-on-primary)}.store button:disabled{opacity:.5;cursor:default}.categories{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}.product-grid article{padding:20px;border:1px solid var(--nestly-lilac);border-radius:16px;background:var(--nestly-surface)}.product-grid h2{font-size:20px}.store a{color:var(--nestly-primary)}
+
+.product-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.store textarea{display:block;width:100%;max-width:420px;min-height:90px;padding:12px;border:1px solid var(--nestly-lilac);border-radius:10px}.store input[type=checkbox]{display:inline;width:auto}.store form{margin:20px 0}.store button:focus-visible,.store a:focus-visible{outline:3px solid var(--nestly-primary);outline-offset:3px}
+
+.install-app{max-width:1100px;margin:16px auto 32px;padding:0 24px;color:var(--nestly-ink)}.install-app button{border:1px solid var(--nestly-lilac);border-radius:20px;padding:10px 16px;background:var(--nestly-surface);color:var(--nestly-primary);cursor:pointer}.store .categories button{min-height:44px;text-transform:capitalize}.store details{margin:16px 0}.store summary{cursor:pointer;color:var(--nestly-primary)}@media(max-width:600px){.store{margin:12px auto;padding:16px}.product-grid{grid-template-columns:1fr}}
+.document-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--nestly-lilac);border-radius:20px;background:var(--nestly-surface);color:var(--nestly-primary);text-decoration:none;margin:4px 4px 4px 0}.document-link:hover{background:var(--nestly-mist)}
+.store article{margin:16px 0;padding:20px;border:1px solid var(--nestly-lilac);border-radius:16px;background:var(--nestly-surface);overflow-wrap:anywhere}.store button{min-height:44px;margin:4px 0}.store p{overflow-wrap:anywhere}
+@font-face{font-family:Lato;src:url('/brand/fonts/Lato-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Lato;src:url('/brand/fonts/Lato-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Lato;src:url('/brand/fonts/Lato-Heavy.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
+body,button,input,select,textarea{font-family:var(--nestly-font)}h1,h2,h3,h4{font-weight:800}.brand-logo{display:block;width:174px;max-width:100%;height:auto}.brand-logo-home{width:300px;margin-bottom:32px}
+
+/* Scoped shell keeps existing workflow markup and selectors intact. */
+html{scroll-padding-top:96px}
+body{min-width:0}
+.nestly-header{background:var(--nestly-surface);border-bottom:1px solid var(--nestly-lilac);position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
+.nestly-header-inner{max-width:var(--nestly-content);margin:auto;padding:12px clamp(16px,3vw,40px);display:flex;align-items:center;gap:24px;justify-content:space-between;min-height:68px}
+.nestly-header-logo{display:block;width:122px;height:auto}
+.nestly-nav{display:flex;align-items:center;gap:24px}
+.nestly-nav a,.nestly-mobile-menu a{color:var(--nestly-ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.nestly-nav a[aria-current="page"],.nestly-mobile-menu a[aria-current="page"]{color:var(--nestly-primary)}
+.nestly-header a:focus-visible,.nestly-header button:focus-visible,.nestly-skip:focus-visible{outline:3px solid var(--nestly-primary);outline-offset:4px}
+.nestly-menu-toggle{display:none}
+.nestly-mobile-menu{display:none}
+.nestly-skip{position:absolute;top:8px;left:12px;transform:translateY(-200%);background:var(--nestly-surface);padding:12px;z-index:60;color:var(--nestly-primary)}
+.nestly-skip:focus{transform:none}
+.nestly-header .nestly-workspace-link{border:1px solid var(--nestly-lilac);border-radius:var(--nestly-pill);padding:0 16px}
+@media(max-width:800px){
+ .nestly-header-inner{gap:12px;min-height:60px}
+ .nestly-nav{display:none}
+ .nestly-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--nestly-lilac);border-radius:12px;background:var(--nestly-surface);color:var(--nestly-ink);cursor:pointer}
+ .nestly-mobile-menu:not([hidden]){display:flex;flex-direction:column;padding:8px 20px 16px;max-height:60dvh;overflow-y:auto;border-top:1px solid var(--nestly-lilac)}
+ .nestly-mobile-menu a{padding:8px 4px}
+}
+@media(prefers-reduced-motion:reduce){.nestly-header *{transition:none!important;animation:none!important}}
+.nestly-menu-label{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--nestly-muted);border-top:1px solid var(--nestly-lilac);padding-top:18px;margin-top:8px}.nestly-bottom-nav{display:none}
+@media(max-width:800px){.nestly-bottom-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:4px;background:var(--nestly-surface);border-top:1px solid var(--nestly-lilac);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:25;box-shadow:0 -5px 20px color-mix(in srgb,var(--nestly-ink) 4%,transparent)}.nestly-bottom-nav a{display:grid;justify-items:center;gap:6px;min-height:44px;align-content:center;text-decoration:none;color:var(--nestly-muted);font-size:10px;font-weight:700;min-width:48px}.nestly-bottom-nav a[aria-current=page]{color:var(--nestly-primary)}.nestly-bottom-nav a:focus-visible{outline:3px solid var(--nestly-primary);outline-offset:2px;border-radius:8px}.nestly-content-with-bottom{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.install-app{margin-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Approved 7.5.4B palette. Fixed brand swatches above; semantic UI roles below. */
+:root[data-theme="dark"] {
+ color-scheme:dark;
+ --nestly-primary:var(--nestly-lavender);
+ --nestly-on-primary:var(--nestly-aubergine);
+ --nestly-peach:var(--nestly-tangerine);
+ --nestly-lilac:#675172;
+ --nestly-mist:var(--nestly-plum);
+ --nestly-ink:var(--nestly-ivory);
+ --nestly-surface:var(--nestly-aubergine);
+ --nestly-muted:#D1C2D9;
+ --nestly-control-border:#A68BB8;
+ --nestly-eats:#FFB58A;--nestly-eats-surface:#34241F;
+ --nestly-care:#DDBCF4;--nestly-care-surface:#2E203B;
+ --nestly-packs:#E9BD9E;--nestly-packs-surface:#33251F;
+ --nestly-essentials:#A2D8B9;--nestly-essentials-surface:#1C3026;
+ --nestly-academic:#AECDF0;--nestly-academic-surface:#202B3C;
+ --section-on-accent:var(--nestly-plum);
+}
+/* Photograph overlays keep each shopping vertical's original identity. */
+[data-nestly-section="eats"]{--section-photo-ink:#A92F19}
+[data-nestly-section="care"]{--section-photo-ink:#593179}
+[data-nestly-section="packs"]{--section-photo-ink:#8A5035}
+[data-nestly-section="essentials"]{--section-photo-ink:#24533B}
+[data-nestly-section="academic"]{--section-photo-ink:#23466D}
+:root[data-theme="dark"] .flagship-category:after{background:linear-gradient(0deg,var(--section-photo-ink) 0%,color-mix(in srgb,var(--section-photo-ink) 74%,transparent) 36%,transparent 78%)}
+:root[data-theme="dark"] .student-welcome-photo:after,:root[data-theme="dark"] .account-editorial:after{background:linear-gradient(0deg,var(--section-photo-ink),transparent 85%)}
+:root[data-theme="dark"] .phone-food:after{background:linear-gradient(0deg,color-mix(in srgb,var(--nestly-plum) 85%,transparent),transparent 85%)}
+.nestly-theme-control{margin-left:auto;flex-shrink:0}
+.nestly-theme-control select{font:700 12px var(--nestly-font);min-height:44px;max-width:88px;padding:8px;border:1px solid var(--nestly-lilac);border-radius:12px;background:var(--nestly-surface);color:var(--nestly-ink);cursor:pointer}
+.nestly-theme-control select:focus-visible{outline:3px solid var(--nestly-primary);outline-offset:3px}
+.nestly-logo-dark{display:none}
+:root[data-theme="dark"] .nestly-logo-light{display:none}
+:root[data-theme="dark"] .nestly-logo-dark{display:block}
+:root[data-theme="dark"] .phone-brand img{content:url('/brand/nestly-logo-dark.png')}
+:root[data-theme="dark"] .hero-symbol img,:root[data-theme="dark"] .install-monogram img{content:url('/brand/nestly-symbol-dark.png')}
+:root[data-theme="dark"] .flagship-install{background:var(--nestly-surface)}
+:root .nestly-theme-control select,:root .store input,:root .store select,:root .store textarea,:root .store button,:root .account-content input,:root .commerce-campus-picker,:root .commerce-search,:root .commerce-choice-list button,:root .commerce-cravings button,:root .commerce-product-price button{border-color:var(--nestly-control-border)}
+input::placeholder,textarea::placeholder{color:var(--nestly-muted);opacity:1}
+.flagship-footer-brand img{display:block;width:145px;height:auto}
+:root[data-theme="dark"] .nestly-header-logo,:root[data-theme="dark"] .flagship-footer-brand img{content:url('/brand/nestly-logo-dark.png')}
+@media(max-width:800px){.nestly-header-inner{gap:10px}.nestly-theme-control select{max-width:82px}}
+
+/* Inter Variable, locally served; OFL accompanies the assets. */
+@font-face{font-family:Inter;src:url('/brand/fonts/Inter-latin-ext.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF,U+AB30-AB6F}
+@font-face{font-family:Inter;src:url('/brand/fonts/Inter-latin.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

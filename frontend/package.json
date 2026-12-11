@@ -1,0 +1,38 @@
+{
+  "name": "nestly-web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:staging": "node --test checks/staging-access.test.mjs",
+    "build:worker": "opennextjs-cloudflare build",
+    "check:worker": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "test:worker": "node --test checks/worker-runtime.test.mjs",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "icons:generate": "node scripts/generate-install-icons.mjs",
+    "prebuild": "npm run icons:generate",
+    "predev": "npm run icons:generate",
+    "prebuild:worker": "npm run icons:generate"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "terser": "^5.51.4",
+    "ws": "^8.23.0"
+  }
+}

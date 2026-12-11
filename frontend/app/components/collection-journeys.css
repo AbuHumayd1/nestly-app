@@ -1,0 +1,136 @@
+/* Order rows place identity at the left and financial/status facts on a stable edge. */
+.life-orders .order-history-list{list-style:none;padding:0;margin:0}
+.life-orders .order-history-list>li{border-bottom:1px solid var(--life-line)}
+main.store.life-orders button.order-history-entry{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto 16px;align-items:center;gap:12px;text-align:start;
+ width:100%;padding:13px 8px;min-height:74px;margin:0;border:0;border-radius:8px;background:none;color:var(--nestly-ink);
+}
+main.store.life-orders button.order-history-entry:hover,
+main.store.life-orders button.order-history-entry[aria-pressed=true]{background:var(--life-wash);color:var(--nestly-ink)}
+.life-orders .order-history-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--life-wash);color:var(--nestly-primary)}
+.life-orders :is(.order-history-label,.order-history-amount){display:grid;align-content:center;gap:4px;line-height:1.34}
+.life-orders .order-history-label{min-width:0}
+.life-orders .order-history-label time{font-size:13px;color:var(--nestly-muted)}
+.life-orders .order-history-amount{justify-items:end;font-variant-numeric:tabular-nums}
+.life-orders .order-history-amount .life-status{font-size:11px}
+.life-orders .life-status[data-order-state="cancelled"],.life-orders .life-status[data-order-state="expired"]{background:color-mix(in srgb,var(--nestly-muted) 10%,var(--nestly-surface));color:var(--nestly-muted)}
+.life-orders .life-status::before{background:currentColor}
+.life-orders .order-history-pages{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:12px}
+.life-orders .order-history-pages span{font-size:13px;color:var(--nestly-muted)}
+.life-orders .order-payment-facts{margin:0;padding:10px 0;border-bottom:1px solid var(--life-line);font-size:13px}
+.life-orders .order-payment-facts>div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:9px;padding:4px 0}
+.life-orders .order-payment-facts dt{color:var(--nestly-muted)}
+.life-orders .order-payment-facts dd{margin:0}
+@media(max-width:420px){
+ main.store.life-orders button.order-history-entry{grid-template-columns:minmax(0,1fr) auto 14px;padding-inline:3px;gap:8px}
+ .life-orders .order-history-icon{display:none}
+}
+
+/* Packs uses a compact photo-led intro, a single context strip and itemised prices. */
+.life-services .life-hero-photo{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ margin-bottom:18px;align-items:center;
+}
+.life-services .life-photo{height:clamp(141px,18vw,217px)}
+.life-services .life-anchor-nav{gap:0 20px;padding-bottom:7px}
+.life-services #service-campus{padding-top:14px;margin-bottom:23px}
+.life-services #service-campus .life-panel-top{margin-bottom:6px;align-items:center}
+main.store.life-services #service-campus h2{font-size:17px}
+.life-services .service-mode-note{font-size:12px;color:var(--nestly-muted);line-height:1.4}
+.life-services #service-campus .life-inline-fields>div{margin:7px 0 0}
+.life-services #service-campus .life-inline-fields label{font-size:13px}
+.life-services .service-gift-composer{
+ border:1px solid var(--life-line);border-radius:10px;padding:0 12px;margin:0 0 14px;
+}
+.life-services .service-gift-composer p{margin:0 0 12px}
+.life-services .service-bundle-description{color:var(--nestly-muted);line-height:1.55}
+.life-services .service-pack-options{
+ display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:12px;margin-bottom:4px;
+}
+.life-services .service-pack-options label{margin:0}
+.life-services .service-price-breakdown{
+ display:grid;gap:4px;margin:0;border-left:1px solid var(--life-line);padding-left:10px;font-size:13px;
+}
+.life-services .service-price-breakdown>div{display:flex;align-items:start;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.life-services .service-price-breakdown dd{margin:0;font-variant-numeric:tabular-nums;text-align:end}
+.life-services .service-price-total{padding-top:4px;border-top:1px solid var(--life-line);font-weight:800}
+@media(max-width:600px){
+ .life-services .life-hero-photo{grid-template-columns:minmax(0,1fr);gap:11px}
+ .life-services .life-hero-photo .life-photo{height:clamp(131px,37vw,190px)}
+}
+@media(max-width:360px){
+ .life-services .service-pack-options{grid-template-columns:minmax(0,1fr)}
+ .life-services .service-price-breakdown{border-left:0;padding-left:0}
+}
+.life-services .service-campus-controls{display:grid;grid-template-columns:minmax(160px,.6fr) minmax(0,1.4fr);gap:10px 19px;align-items:end}
+.life-services .service-campus-controls>div{display:grid;gap:6px;min-width:0}
+.life-services .service-campus-controls>div label{margin:0;font-size:13px}
+.life-services .service-campus-controls select{width:100%}
+.life-services .service-delivery-settings{
+ min-width:0;align-self:end;border:1px solid var(--life-line);border-radius:10px;padding:0 12px;
+}
+.life-services .service-delivery-settings summary{display:list-item;min-height:46px}
+.life-services .service-delivery-settings[open] .life-inline-fields{padding-bottom:10px}
+@media(max-width:600px){
+ .life-services .service-campus-controls{grid-template-columns:1fr}
+ .life-services .service-delivery-settings:not([open]){border:0;padding:0}
+ .life-services .service-delivery-settings:not([open]) summary{font-size:14px;color:var(--nestly-primary)}
+}
+
+.life-orders .order-history-label strong,.order-history-reference{overflow-wrap:anywhere}
+.life-orders .order-history-reference,.life-orders .order-history-label small{font-size:12px;color:var(--nestly-muted)}
+.life-orders .order-history-reference time{font-size:inherit}
+
+.life-services .life-hero-photo .life-photo{height:clamp(96px,13vw,155px)}
+.life-services #service-campus{margin:0;padding:0;border:0}
+.life-services .service-context{margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--life-line)}
+.life-services .service-context .service-campus-controls{gap:5px 16px}
+.life-services .service-context .service-campus-controls label{font-size:12px}
+.life-services .service-context .service-campus-controls select{min-height:44px}
+.life-services .service-gift-composer{margin-top:14px}
+.life-services #service-packs{padding-top:10px}
+@media(max-width:700px){
+ .life-services .life-hero-photo{position:relative;padding-inline-end:116px;min-height:94px;align-content:center}
+ .life-services .life-hero-photo .life-photo{position:absolute;inset-inline-end:0;top:0;width:100px;height:90px}
+ .life-services .life-hero-photo p{margin-block:4px}
+ .life-services .service-context .service-campus-controls{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ .life-services .service-context .service-delivery-settings{min-width:0}
+ .life-services .service-context .service-delivery-settings[open]{grid-column:1/-1}
+}
+@media(max-width:360px){
+ .life-services .life-hero-photo{padding-inline-end:92px}
+ .life-services .life-hero-photo .life-photo{width:85px}
+ .life-services .service-context .service-delivery-settings summary{font-size:12px}
+}
+
+.order-delivery-fee{display:flex;justify-content:space-between;gap:1rem;padding-block:10px;color:var(--nestly-muted)}
+.order-delivery-fee strong{color:var(--nestly-ink);font-variant-numeric:tabular-nums}
+
+/* Services remains a shared existing journey; no new commerce features. */
+.life-services .life-statusline{position:static;display:flex;align-items:center;gap:12px;justify-content:space-between;z-index:auto}
+.life-services .service-dismiss{min-width:44px;min-height:44px;flex:none;background:transparent;color:inherit;border:0;margin:0}
+.life-services .life-anchor-nav a[aria-current=location]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.life-services .life-anchor-nav a{min-height:44px;display:inline-flex;align-items:center}
+.life-services .life-anchor-nav[aria-label="Service shortcuts"]{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;max-width:100%}
+.life-services [id^="service-"]{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+.life-services .service-guest-action{padding-block:6px 12px}
+.life-services .service-delivery-settings summary{list-style:none}
+.life-services .service-delivery-settings summary::-webkit-details-marker{display:none}
+@media(max-width:760px){.life-services .service-context .service-campus-controls{grid-template-columns:minmax(0,1fr);gap:12px}.life-services .service-context .service-delivery-settings{width:100%}.life-services .service-context select{min-height:48px}.life-services .life-hero h1{font-size:clamp(23px,6vw,28px)}.life-services .life-anchor-nav[aria-label="Related account pages"]{display:grid;grid-template-columns:1fr;gap:4px}.life-services{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+
+/* Consistent native selector affordance; retain keyboard focus. */
+.life-services .service-context select,.life-services .service-pack-options select,.life-services .life-record select,.life-services .service-gift-composer select{
+ appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237e7188' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important;padding-inline-end:36px;min-width:0;max-width:100%;box-sizing:border-box
+}
+.life-services .service-gift-composer[open]{padding-bottom:16px}
+.life-services .service-guest-action{min-width:0}
+.life-services .service-guest-action p{margin:0 0 8px}
+.life-services details>summary:focus-visible{outline:2px solid var(--nestly-primary);outline-offset:1px;border-radius:8px}
+
+/* Keep the selector image geometry immune to global background shorthands. */
+main.store.life-services select{background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important}
+.life-services .service-gift-composer label{display:grid;gap:8px;margin-block:12px}
+.life-services .service-gift-composer .life-main-action{width:100%;margin-top:12px}
+.life-services .service-gift-composer input:focus-visible,.life-services #service-sourcing textarea:focus-visible{outline:2px solid var(--nestly-primary);outline-offset:1px;border-radius:10px}
+.life-services #service-sourcing label{display:grid;gap:8px;margin-block:12px}
+main.store.life-services #service-sourcing .life-actions button[aria-pressed=true]{background:var(--nestly-primary);color:var(--nestly-surface);border-color:var(--nestly-primary)}

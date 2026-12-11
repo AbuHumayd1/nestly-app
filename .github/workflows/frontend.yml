@@ -1,0 +1,74 @@
+name: Frontend CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:staging
+      - run: npm run build:worker
+        env:
+          BACKEND_ORIGIN: https://backend.invalid
+      - run: npm run check:worker
+      - run: npm run test:worker
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+  phase6-browser:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: nestly
+          POSTGRES_USER: nestly
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U nestly" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-only-not-a-production-secret
+      DJANGO_DEBUG: '1'
+      POSTGRES_PASSWORD: ci-only-password
+      NESTLY_TEST_SEED: '1'
+      CSRF_TRUSTED_ORIGINS: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: python -m pip install --upgrade "pip>=26.2,<27"
+      - run: python -m pip install -r backend/requirements.txt
+      - run: python manage.py migrate && python -m scripts.seed_phase6 && python -m scripts.seed_phase7
+        working-directory: backend
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Phase 5/6/7 real backend mobile browser acceptance
+        run: |
+          cd backend
+          uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --no-access-log > phase6-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health/ready/; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health/ready/
+          cd ../frontend
+          npx playwright test --config playwright.integration.config.ts

@@ -1,0 +1,454 @@
+/* Approved consumer direction: generous readable spacing, neutral surfaces, food-first. */
+:root{--nestly-mist:#FAF6F0;--nestly-content:1280px;--nestly-shadow:0 3px 12px rgb(33 27 37 / 5%)}
+:root[data-theme=dark]{--nestly-mist:#211B25;--nestly-surface:#2B2430}
+.nestly-header .nestly-header-inner{padding:10px clamp(20px,4vw,48px);min-height:66px}
+.nestly-header .nestly-header-logo{width:116px}
+.hcd-header-tools .hcd-header-cart,.nestly-header .nestly-menu-toggle{border:0;background:transparent}
+.nestly-header .nestly-nav{gap:clamp(16px,2.4vw,32px)}
+.nestly-header .nestly-nav a{font-size:15px}
+.nestly-bottom-nav a[aria-current=page]{background:none}
+.nestly-bottom-nav a{font-size:12px;gap:6px}
+.flagship .flagship-hero{gap:40px;padding:48px clamp(20px,4vw,48px)}
+.flagship .flagship-copy h1{font-size:clamp(38px,4.4vw,58px);line-height:1.12;letter-spacing:-.035em}
+.flagship .flagship-copy h1>span:after{display:none}
+.flagship .flagship-copy>p{font-size:17px;line-height:1.55;margin-bottom:24px}
+.flagship .flagship-copy .flagship-actions{gap:16px}
+.flagship .hcd-collection-dock{border:0;background:transparent;width:min(100%,1280px);padding:24px clamp(20px,4vw,48px);box-shadow:none}
+.hcd-collection-items a{background:transparent;font-size:14px;padding:8px;gap:10px}
+.hcd-collection-items img{width:64px;border-radius:12px}
+.flagship .shop-section-heading h2{margin:0;letter-spacing:-.025em}
+.flagship .collection-copy h3{font-size:26px;margin:0 0 12px}
+.flagship .flagship-category-grid{gap:18px}
+.flagship .flagship-category{min-height:230px}
+.flagship .collection-eats,.flagship .collection-care{min-height:290px}
+.student-home .student-welcome{gap:24px;padding-block:24px}
+.student-home .student-welcome h1{font-size:26px;line-height:1.25;margin:16px 0}
+.student-home .hcd-campus-pill{border:0;background:transparent;padding:0;font-size:15px}
+.student-home .student-search{border-radius:12px;margin:14px 0 16px;padding-inline:14px}
+.student-home .student-search input{font-size:16px;line-height:1.4}
+.student-home .student-quick-links{gap:10px 18px}
+.student-home .student-quick-links a{font-size:14px}
+.student-home .student-welcome-photo strong{font-size:28px;line-height:1.2}
+.student-home .hcd-home-aisles{padding-block:24px}
+.hcd-home-aisles h2{font-size:22px;margin:0 0 16px}
+.student-home .hcd-home-aisles .student-verticals a{background:transparent;border:0;padding:0;gap:10px}
+.student-home .hcd-home-aisles .student-verticals img{max-width:70px;width:100%;aspect-ratio:1;height:auto;border-radius:12px}
+.student-home .hcd-home-aisles .student-verticals strong{font-size:14px;color:var(--nestly-ink);line-height:1.35}
+.campus-picker{box-shadow:none}
+.home-product h4{font-size:16px;line-height:1.4}
+.home-product strong{font-size:16px}
+.home-product>div:last-child>span{font-size:13px}
+.appearance-panel{border-top:1px solid var(--nestly-lilac);padding-top:12px}
+.appearance-settings{border:0;margin:0;padding:12px 0;min-width:0}
+.appearance-settings legend{font-size:17px;font-weight:700}
+.account-content .appearance-settings label{display:flex;align-items:center;gap:12px;padding:12px 0;margin:0;border-bottom:1px solid var(--nestly-lilac);font-size:15px;cursor:pointer}
+.account-content .appearance-settings input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--nestly-primary);flex:none}
+.appearance-swatch{width:48px;height:48px;border:1px solid #b9a9c3;border-radius:8px;background:#FAF6F0;display:grid;gap:3px;padding:7px;flex:none}
+.appearance-swatch i,.appearance-swatch b{display:block;background:#321B48;border-radius:2px}
+.appearance-swatch b{background:#E5D4F3}
+.appearance-dark{background:#211B25}.appearance-dark i{background:#E5D4F3}.appearance-dark b{background:#675172}
+.appearance-system{background:linear-gradient(90deg,#FAF6F0 50%,#211B25 50%)}
+.life-account .account-content label{font-size:15px}
+.life-account .account-content input:not([type=radio]){min-height:50px;font-size:16px}
+.life-account .account-links a{font-size:15px;min-height:52px}
+@media(max-width:800px){
+ .nestly-header .nestly-header-inner{padding-inline:20px;min-height:60px}
+ .nestly-bottom-nav a{font-size:11px}
+}
+@media(max-width:760px){
+ .flagship .flagship-hero{padding:28px 20px;gap:24px}
+ .flagship .flagship-copy h1{font-size:36px}
+ .flagship .flagship-copy>p{font-size:16px}
+ .flagship .hcd-collection-dock{padding:16px 20px;width:100%;gap:16px}
+ .hcd-collection-items,.student-home .hcd-home-aisles .student-verticals{display:flex;overflow-x:auto;gap:16px;padding:4px 0 10px;scrollbar-width:thin;scroll-snap-type:x proximity}
+ .hcd-collection-items a,.student-home .hcd-home-aisles .student-verticals a{flex:0 0 76px;min-width:76px;scroll-snap-align:start;text-align:center}
+ .hcd-collection-items a{font-size:13px}
+ .student-home .hcd-home-aisles .student-verticals strong{font-size:13px;overflow-wrap:normal}
+ .student-home .student-welcome{padding:20px;gap:20px}
+ .student-home .student-welcome-photo{min-height:190px}
+ .student-home .student-welcome-photo strong{font-size:25px}
+ .student-home .hcd-home-aisles{padding:12px 20px 24px}
+ .student-home .student-quick-links{gap:6px 16px}
+ .student-home .student-quick-links a{font-size:13px}
+ .student-home .student-welcome h1{font-size:25px}
+ .life-account .account-editorial{display:none}
+ .life-account .account-content{padding:24px 0;background:transparent;border:0;box-shadow:none}
+ .life-account{padding:0 20px}
+ .home-product-grid{gap:20px 14px}
+ .home-product h4{font-size:15px}
+}
+
+/* Final consumer direction: quiet chrome, editorial photos, precise controls. */
+:root{
+ --nestly-content:1240px;
+ --nestly-mist:#fcfaf7;
+ --nestly-readable:color-mix(in srgb,var(--nestly-ink) 13%,transparent);
+}
+:root[data-theme=dark]{--nestly-mist:#211b25;--nestly-surface:#2b2430}
+html{scroll-padding-top:82px}
+.nestly-header{border-bottom:1px solid var(--nestly-readable);background:var(--nestly-surface)}
+.nestly-header .nestly-header-inner{gap:12px;min-height:64px;padding-block:5px}
+.nestly-header .nestly-nav a{font-size:14px;font-weight:700;min-height:48px}
+.nestly-header .nestly-nav a[aria-current=page]{text-decoration:none;box-shadow:inset 0 -2px var(--nestly-primary)}
+.hcd-header-tools .hcd-header-cart{height:44px;min-width:44px;position:relative;gap:8px}
+.hcd-header-tools .hcd-header-cart[aria-current=page]{background:color-mix(in srgb,var(--nestly-primary) 10%,transparent)}
+.nestly-bottom-nav{border-color:var(--nestly-readable)}
+.nestly-bottom-nav a{font-size:11px;line-height:1.15;letter-spacing:.01em}
+.nestly-bottom-nav a svg{stroke-width:1.8}
+.nestly-bottom-nav a[aria-current=page] svg{stroke-width:2.4}
+.nestly-mobile-menu .hcd-menu-feature{background:transparent;color:var(--nestly-primary);padding-inline:0;border-bottom:1px solid var(--nestly-readable);border-radius:0}
+.nestly-mobile-menu .hcd-menu-grid{gap:0 16px}
+.nestly-mobile-menu .hcd-menu-grid a{background:transparent;border-radius:0;border-bottom:1px solid var(--nestly-readable);padding-inline:4px}
+.nestly-mobile-menu .nestly-menu-label{border-top:0;padding-top:10px}
+
+.flagship .flagship-hero{padding-block:clamp(28px,5vw,70px);min-height:0;gap:clamp(24px,5vw,68px)}
+.flagship .flagship-copy h1{font-size:clamp(36px,4.25vw,53px);line-height:1.08;letter-spacing:-.046em;margin:0 0 19px}
+.flagship .flagship-copy h1 span{color:var(--nestly-primary)}
+.flagship .flagship-copy>p{font-size:17px;color:var(--nestly-muted);max-width:36ch;margin:0 0 24px}
+.flagship .flagship-actions .shop-button{border-radius:12px;min-height:48px;justify-content:space-between;gap:22px}
+.flagship .flagship-hero .flagship-secondary{min-height:44px;border:0;text-decoration:none;font-weight:800;padding-inline:5px}
+.flagship .flagship-hero .flagship-secondary:hover{text-decoration:underline}
+.flagship .flagship-scene{isolation:isolate;aspect-ratio:1.16;margin:0}
+.flagship .flagship-still-life{border-radius:28px;box-shadow:none}
+.flagship .flagship-scene-caption{background:color-mix(in srgb,var(--nestly-surface) 93%,transparent);color:var(--nestly-muted);border:0;font-size:10px}
+.flagship .flagship-discovery{padding-block:26px 36px;border-top:1px solid var(--nestly-readable)}
+.flagship .flagship-collections{border-top:1px solid var(--nestly-readable)}
+.flagship .flagship-category-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.flagship .flagship-category{grid-column:auto;min-height:0;aspect-ratio:1.05;border-radius:18px}
+.flagship .collection-copy{padding:14px;display:flex;justify-content:space-between;align-items:end;gap:5px;width:100%}
+.flagship .collection-copy h3{font-size:clamp(16px,1.5vw,22px);margin:0}
+.flagship .collection-copy .collection-action{margin:0;padding:0;display:inline-flex}
+.flagship .flagship-family-art>img{height:clamp(190px,26vw,330px);border-radius:20px}
+.flagship .flagship-family-copy h2,.flagship .flagship-request h2,.flagship .flagship-install h2{font-size:clamp(24px,3vw,33px);margin-top:0}
+.flagship .flagship-request{width:min(calc(100% - 40px),1144px);border-radius:22px;box-shadow:none}
+.flagship .flagship-install{border-block:1px solid var(--nestly-readable)}
+.flagship .flagship-footer{padding-block:30px}
+.flagship .shop-section-heading>div .shop-eyebrow:empty{display:none}
+.flagship .shop-section-heading{margin-bottom:19px}
+
+.student-home .student-welcome{align-items:center;padding-block:25px 20px}
+.student-home .hcd-campus-pill{min-height:44px;color:var(--nestly-muted);padding:0}
+.student-home .student-welcome h1{margin:5px 0 9px;font-size:clamp(23px,3vw,30px);line-height:1.18;letter-spacing:-.025em}
+.student-home .student-search{background:var(--nestly-surface);margin-block:13px 0;border:1px solid var(--nestly-readable);padding-inline:12px 7px;box-shadow:none}
+.student-home .student-search button{background:transparent;color:var(--nestly-primary);border-radius:10px;}
+.student-home .student-welcome-photo{border-radius:19px;min-height:240px}
+.student-home .student-welcome-photo>span{padding:20px}
+.student-home .student-welcome-photo strong{font-size:25px;margin:0 0 5px}
+.student-home .student-welcome-photo>span>span{gap:8px}
+.student-home .hcd-home-aisles{padding-block:6px 20px}
+.student-home .hcd-home-aisles h2{font-size:19px;margin-bottom:11px;letter-spacing:-.02em}
+.student-home .hcd-home-aisles .student-verticals{justify-content:start}
+.student-home .hcd-home-aisles .student-verticals a{display:grid;justify-items:center;gap:7px;min-height:44px}
+.student-home .hcd-home-aisles .student-verticals img{width:56px;max-width:100%;border-radius:12px}
+.student-home .flagship-discovery{padding-block:12px 26px}
+.student-home .student-orders{padding-block:20px 26px;border-top:1px solid var(--nestly-readable)}
+.student-home .student-story{padding-block:19px 28px}
+
+main.life-account{margin-block:clamp(18px,4vw,52px);align-items:start}
+.life-account .life-account-heading{font-size:clamp(26px,4vw,35px);letter-spacing:-.035em;margin:0 0 10px}
+.life-account .account-user{font-size:17px;margin:0 0 17px;color:var(--nestly-muted);font-weight:700}
+.life-account .account-content form>label{margin:20px 0 0}
+.life-account .account-content input:not([type=radio]){border-color:var(--nestly-control-border);border-radius:12px;padding:12px 14px}
+.life-account .account-content form .shop-button{border-radius:12px;margin:22px 0 10px}
+.password-field>label{margin:17px 0 0!important}
+.password-field>div{position:relative}
+.password-field input{padding-inline-end:70px!important}
+.password-field button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);min-width:50px;min-height:44px;border:0;background:none;color:var(--nestly-primary);font-weight:800}
+.life-account .account-content > .life-link{margin-block:4px 8px;border:0;padding-inline:0;font-weight:800}
+.life-account .account-note{margin:12px 0}
+.life-account .account-editorial{border-radius:23px;min-height:clamp(330px,39vw,560px)}
+.life-account .appearance-panel{margin-bottom:0}
+.life-account .appearance-panel>summary{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;list-style:none}
+.life-account .appearance-panel>summary::-webkit-details-marker{display:none}
+.life-account .appearance-panel[open]>summary>svg{transform:rotate(90deg)}
+.appearance-settings{padding:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.appearance-settings>p{grid-column:1/-1;color:var(--nestly-muted);font-size:14px;margin:2px 0 6px}
+.account-content .appearance-settings label{position:relative;flex-direction:column;gap:6px;padding:9px 5px;border:1px solid var(--nestly-readable);border-radius:12px;min-width:0;text-align:center}
+.account-content .appearance-settings label:has(input:checked){border-color:var(--nestly-primary);box-shadow:inset 0 0 0 1px var(--nestly-primary)}
+.account-content .appearance-settings label:focus-within{outline:2px solid var(--nestly-primary);outline-offset:2px}
+.account-content .appearance-settings input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:.001;cursor:pointer}
+.appearance-swatch{width:min(48px,100%)}
+
+@media(max-width:800px){
+ .nestly-header .nestly-header-inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));min-height:56px}
+ .nestly-header .nestly-header-logo{width:103px}
+ .nestly-header .nestly-menu-toggle{background:none;border:0}
+ .nestly-app-header .nestly-menu-toggle,.nestly-app-header .nestly-mobile-menu{display:none}
+ .hcd-header-tools .hcd-header-cart{width:44px;padding:0}
+ .nestly-bottom-nav{padding-block:5px calc(5px + env(safe-area-inset-bottom,0px))}
+ .nestly-bottom-nav a{min-height:47px;gap:4px}
+ .student-home .student-welcome-photo{min-height:176px}
+ .student-home .hcd-home-aisles .student-verticals{gap:12px}
+}
+@media(max-width:760px){
+ .flagship .flagship-hero{padding:25px 20px 28px;gap:21px}
+ .flagship .flagship-copy h1{font-size:clamp(32px,9vw,40px);margin-bottom:12px}
+ .flagship .flagship-copy>p{font-size:15px;margin-bottom:15px}
+ .flagship .flagship-hero .flagship-actions{gap:5px 12px}
+ .flagship .flagship-scene{aspect-ratio:1.27}
+ .flagship .flagship-still-life{border-radius:20px}
+ .flagship .flagship-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .flagship .flagship-category{aspect-ratio:1.36}
+ .flagship .flagship-category:first-child{grid-column:span 2;aspect-ratio:2.2}
+ .flagship .flagship-category .collection-copy{padding:13px}
+ .student-home .student-welcome{padding:13px 20px 17px;gap:16px}
+ .student-home .student-welcome h1{margin-block:4px 6px}
+ .student-home .hcd-home-aisles .student-verticals a{flex-basis:65px;min-width:65px}
+ main.life-account{padding-inline:clamp(18px,5vw,34px)}
+ .life-account .account-content{padding:22px 0 13px}
+ .life-account .account-note{font-size:12px}
+}
+
+/* Keep account actions in one unboxed list; keep all category names readable. */
+.nestly-my-account .account-links.life-account-primary{display:flex;flex-direction:column;gap:0;margin:0}
+.nestly-my-account .account-links.life-account-primary a{background:transparent;border:0;border-bottom:1px solid var(--nestly-readable);border-radius:0;padding-inline:0;min-height:51px}
+.nestly-my-account .account-links.life-account-primary a span{max-width:none}
+.nestly-my-account .account-content>.account-links{margin:0}
+.nestly-my-account .life-account-footer{margin-top:13px;align-items:center}
+.nestly-my-account .life-account-footer .life-account-signout{background:transparent;color:var(--nestly-primary);border:1px solid var(--nestly-control-border);min-height:44px}
+@media(min-width:375px) and (max-width:760px){
+ .student-home .hcd-home-aisles .student-verticals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible}
+ .student-home .hcd-home-aisles .student-verticals a{flex-basis:auto;min-width:0}
+}
+@media(max-width:760px){
+ main.student-account.life-account .account-content{padding:19px 0 15px;border:0;background:transparent;box-shadow:none;border-radius:0}
+ .nestly-my-account .account-user{margin-bottom:13px}
+ .nestly-my-account .account-links a{padding-inline:0}
+ .nestly-my-account .life-account-footer .account-note{font-size:11px}
+}
+main.nestly-auth-entry .account-content form>button.shop-button{margin:16px 0 10px}
+
+/* A single campus-and-search control anchors both entry points. */
+.campus-search-block{max-width:560px;margin-block:18px 20px}
+.campus-searchbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 44px;align-items:center;gap:0;padding:5px;background:var(--nestly-surface);border:1px solid var(--nestly-control-border);border-radius:16px}
+.campus-searchbar div{min-width:0;display:flex;align-items:center;gap:8px;padding-inline:10px;color:var(--nestly-muted)}
+.campus-searchbar svg{flex:none}
+.campus-searchbar .campus-search-location{border-inline-end:1px solid var(--nestly-readable)}
+.campus-searchbar select,.campus-searchbar input{font:inherit;font-size:14px;color:var(--nestly-ink);min-width:0;width:100%;min-height:44px;border:0;background:transparent}
+.campus-searchbar select{cursor:pointer;text-overflow:ellipsis;font-weight:700}
+.campus-searchbar select option{background:var(--nestly-surface);color:var(--nestly-ink)}
+.campus-searchbar input::placeholder{color:var(--nestly-muted);opacity:1}
+.campus-searchbar button{display:grid;place-items:center;border:0;border-radius:11px;background:var(--nestly-primary);color:var(--nestly-on-primary);height:44px;width:44px;cursor:pointer}
+.campus-searchbar :is(input,select,button):focus-visible{outline:2px solid var(--nestly-primary);outline-offset:1px}
+.campus-search-help{font-size:13px;margin-top:8px}.campus-search-help button{font:inherit;color:var(--nestly-primary);min-height:44px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.premium-flagship .flagship-hero{min-height:0;gap:clamp(24px,5vw,74px);padding-block:clamp(34px,6vw,80px)}
+.premium-flagship .flagship-copy h1{font-size:clamp(35px,4.4vw,62px);letter-spacing:-.043em;line-height:1.075}
+.premium-flagship .flagship-copy>p{line-height:1.55}
+.premium-flagship .flagship-scene{aspect-ratio:1.19}
+.premium-flagship .flagship-still-life{border-radius:30px}
+.premium-phone h2{line-height:1.2;margin-bottom:5px;font-size:clamp(10px,1.6vw,24px)}
+.premium-phone .phone-location{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.premium-phone .phone-search{margin-top:5px}
+.premium-phone .phone-meal-title{font-size:clamp(6px,.8vw,11px);display:flex;justify-content:space-between;gap:2px;margin-block:5px;color:#321b48}
+.premium-phone .phone-food{min-height:22px;margin-bottom:5px}
+.premium-phone .phone-bottom{gap:2px}
+.premium-phone .phone-bottom span{min-width:0;letter-spacing:0;font-size:clamp(5px,.62vw,9px)}
+.premium-student .student-welcome{display:block;padding-bottom:12px}
+.premium-student .hcd-home-search{padding:0}
+.premium-student .hcd-home-search h1{line-height:1.17;overflow-wrap:anywhere}
+.premium-student .student-collection{margin:0;line-height:1.4}
+.premium-student .campus-search-block{margin-block:12px}
+.premium-student .student-meals{padding-block:16px 24px}
+.student-meals .campus-live-heading{margin-bottom:12px}
+.student-meals h2{margin:0;font-size:clamp(22px,3vw,29px);letter-spacing:-.028em}
+.student-meals p{margin-block:8px;color:var(--nestly-muted)}
+.student-meals-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.student-meal{border-radius:14px;color:var(--nestly-ink);text-decoration:none;min-width:0}
+.student-meal .shop-product-photo{width:100%;height:auto;aspect-ratio:1.48;object-fit:cover;border-radius:14px}
+.student-meal>div:not(.shop-product-photo){padding:9px 1px;display:grid;gap:5px}
+.student-meal h3{margin:0;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.student-meal span{color:var(--nestly-muted);font-size:12px}.student-meal strong{font-variant-numeric:tabular-nums;font-size:14px}
+.premium-student .student-food-campaign{padding-block:0 17px}.premium-student .student-welcome-photo{min-height:158px;max-height:250px}
+@media(max-width:1100px){.premium-flagship .flagship-copy .flagship-actions{align-items:flex-start}.premium-flagship .campus-searchbar{grid-template-columns:minmax(0,1fr) 44px}.premium-flagship .campus-search-location{grid-column:1/-1;border-inline-end:0;border-block-end:1px solid var(--nestly-readable)}}
+@media(max-width:760px){.premium-flagship .flagship-hero{gap:23px;padding-block:25px 33px}.premium-flagship .flagship-copy h1{margin-bottom:10px}.premium-flagship .flagship-scene{aspect-ratio:1.28}.premium-flagship .flagship-still-life{border-radius:22px}.campus-search-block{margin-block:14px}.campus-searchbar{grid-template-columns:minmax(0,1fr) 44px}.campus-searchbar .campus-search-location{grid-column:1/-1;border-inline-end:0;border-block-end:1px solid var(--nestly-readable)}.student-meals-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:360px){.premium-phone .phone-bottom span{font-size:4.5px}.premium-phone .phone-bottom svg{width:10px}.premium-phone .phone-meal-title{margin-block:3px}}
+
+.premium-flagship .flagship-copy h1{font-size:clamp(33px,3.85vw,55px);font-weight:750;line-height:1.12;letter-spacing:-.036em}
+.premium-flagship .flagship-scene-caption{background:transparent}
+.premium-student .student-meals{padding-top:10px}
+.premium-student .campus-live-heading{align-items:center}
+.premium-student .campus-live-heading>a{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.nestly-public-home-header .nestly-nav a[href="/eats"]{color:var(--nestly-eats)}
+.nestly-public-home-header .nestly-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){.premium-flagship .flagship-copy h1{font-size:clamp(33px,8vw,42px)}}
+.premium-flagship .campus-live-heading{margin-block:0 16px}
+.premium-flagship .campus-live-heading h2{font-size:clamp(23px,3vw,32px);margin:0;letter-spacing:-.032em}
+.premium-student .student-meals .campus-live-heading{margin-top:0}
+@media(max-width:760px){
+ .premium-phone{padding-bottom:27px}
+ .premium-phone h2{font-size:clamp(10px,3.2vw,15px);margin-block:4px}
+ .premium-phone .phone-brand{margin-block:3px 5px}
+ .premium-phone .phone-food>span{bottom:3px}
+ .premium-phone .phone-food strong{font-size:9px}
+ .premium-phone .phone-bottom{position:absolute;inset:auto 0 0;margin:0;padding:4px 2px 6px}
+}
+@media(max-width:760px){
+ .premium-student .student-verticals strong{font-size:12px;font-weight:650}
+ .premium-flagship .flagship-phone{height:90%}
+ .premium-phone h2{font-size:clamp(9px,2.9vw,14px)}
+ .premium-phone .phone-meal-title{margin-block:4px}
+}
+
+/* Keep the approved entry layouts, with more room for campus names. */
+@media(min-width:1101px){
+ .premium-flagship .campus-searchbar{grid-template-columns:minmax(0,1.31fr) minmax(0,1fr) 44px}
+}
+.premium-flagship .flagship-hero{padding-block:clamp(24px,4.8vw,62px)}
+.premium-flagship .flagship-scene{aspect-ratio:1.27}
+.premium-phone .phone-meal-title{color:var(--nestly-ink)}
+.phone-meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:1;min-height:0;overflow:hidden}
+.phone-meal-grid>div{display:grid;min-width:0;gap:2px;align-content:start}
+.phone-meal-grid .shop-product-photo{width:100%;height:clamp(21px,4vw,54px);object-fit:cover;border-radius:5px;max-height:100%}
+.phone-meal-grid .shop-photo-empty{padding:0;min-height:0;display:grid;place-items:center}
+.phone-meal-grid .shop-photo-empty span{display:none}
+.phone-meal-grid .shop-photo-empty svg{width:11px;height:11px}
+.phone-meal-grid b,.phone-meal-grid span,.phone-meal-empty{font-size:clamp(5px,.78vw,9px);line-height:1.18;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-meal-empty{white-space:normal;color:var(--nestly-muted);margin:3px 0;text-wrap:balance}
+.premium-student .student-welcome{padding-block:14px 8px}
+.premium-student .student-meals{padding-block:5px 18px}
+.premium-student .student-meal span{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .premium-flagship .flagship-hero{padding-block:20px 23px;gap:17px}
+ .premium-flagship .flagship-scene{aspect-ratio:1.35}
+ .premium-phone .phone-status{padding-block:5px 4px}
+ .premium-phone .phone-brand>span{padding:1px}
+ .premium-phone .phone-meal-grid .shop-product-photo{height:clamp(18px,5vw,35px)}
+ .premium-student .campus-search-block{margin-block:8px}
+ .premium-student .campus-searchbar{padding:3px}
+ .premium-student .hcd-home-aisles .student-verticals{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px}
+ .premium-student .hcd-home-aisles .student-verticals a{flex:1 0 70px;min-width:70px}
+ .premium-student .hcd-home-aisles .student-verticals strong{white-space:nowrap}
+}
+
+/* Layer isolated campaign props behind a live, theme-aware student preview. */
+.premium-flagship .flagship-hero{
+ grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+ gap:clamp(16px,3vw,48px);padding-block:clamp(22px,2.6vw,38px);
+}
+.premium-flagship .flagship-copy{min-width:0}
+.premium-flagship .flagship-copy h1{max-width:12ch}
+.premium-flagship .hero-home{white-space:nowrap}
+.hero-home svg{position:absolute;left:-1%;width:102%;height:.35em;bottom:-.14em;color:var(--nestly-tangerine);pointer-events:none}
+.premium-flagship .flagship-scene{aspect-ratio:1.54;width:100%;max-width:650px;justify-self:center}
+.flagship-props{display:block;position:absolute;height:auto;object-fit:contain;pointer-events:none;z-index:0}
+.flagship-props-left{width:44%;left:0;bottom:3%}
+.flagship-props-right{width:43%;right:0;bottom:0}
+.premium-flagship .flagship-phone{
+ z-index:1;top:49%;left:50%;height:95%;width:auto;aspect-ratio:.50;
+ border-color:#23152a;background:#23152a;transform:translate(-50%,-50%) rotate(-7deg);
+ box-shadow:inset -2px 0 3px #665369,1px 1px 0 2px #65526a,12px 18px 25px #1d122f42;
+}
+.premium-flagship .phone-island{background:#23152a}
+.premium-phone .phone-location>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.premium-phone .phone-location>svg{flex:none}
+.campus-searchbar .campus-search-location, .campus-search-location select{min-width:0;max-width:100%}
+.campus-search-location select{text-overflow:ellipsis}
+@media(max-width:1000px){
+ .premium-phone .phone-status{padding-block:6px 5px}
+ .premium-phone .phone-brand{margin-block:3px 5px}
+ .premium-phone h2{font-size:clamp(10px,1.65vw,16px);margin-block:5px}
+ .premium-phone .phone-meal-title{margin-block:4px}
+ .premium-phone .phone-bottom{padding-block:4px 6px}
+}
+@media(max-width:760px){
+ .premium-flagship .flagship-hero{grid-template-columns:minmax(0,1fr);gap:17px;padding-block:20px 20px}
+ .premium-flagship .flagship-copy h1{max-width:14ch}
+ .premium-flagship .flagship-scene{aspect-ratio:1.42;max-width:425px}
+ .flagship-props-left{width:44%;left:0;bottom:7%}
+ .flagship-props-right{width:45%;right:0;bottom:0}
+ .premium-flagship .flagship-phone{width:auto;height:92%;left:49%;top:49%;transform:translate(-50%,-50%) rotate(-5deg)}
+ .premium-phone h2{font-size:clamp(10px,3.1vw,16px)}
+}
+@media(max-width:360px){
+ .premium-flagship .flagship-scene{aspect-ratio:1.33}
+ .premium-phone .phone-search svg{width:9px;height:9px}
+}
+.premium-flagship .premium-phone{padding:0 5cqw}
+.premium-flagship .premium-phone .phone-status{font-size:5cqw;padding:5cqw 1cqw 4cqw}
+.premium-flagship .premium-phone .phone-brand{margin:3cqw 0 5cqw}
+.premium-flagship .premium-phone .phone-brand img{width:45cqw}
+.premium-flagship .premium-phone .phone-brand>span{padding:2cqw}
+.premium-flagship .premium-phone .phone-brand svg{width:9cqw;height:9cqw}
+.premium-flagship .premium-phone h2{font-size:11cqw;line-height:1.05;letter-spacing:-.025em;margin:3cqw 0 4cqw}
+.premium-flagship .premium-phone .phone-location{font-size:4.6cqw}
+.premium-flagship .premium-phone .phone-search{font-size:4.6cqw!important;padding:4cqw!important;white-space:nowrap}
+.premium-flagship .premium-phone .phone-search svg,.premium-flagship .premium-phone .phone-location svg{width:7cqw;height:7cqw;flex:none}
+.premium-flagship .premium-phone .phone-meal-title{font-size:6cqw;white-space:nowrap;margin-block:6cqw 4cqw}
+.premium-flagship .premium-phone .phone-meal-title span{font-size:4.6cqw}
+.premium-flagship .phone-meal-grid .shop-product-photo{height:26cqw}
+.premium-flagship .phone-meal-grid b,.premium-flagship .phone-meal-grid span{font-size:5cqw}
+.premium-flagship .premium-phone .phone-bottom{position:static;margin:auto -5cqw 0;padding:4cqw 2cqw 5cqw;gap:0}
+.premium-flagship .premium-phone .phone-bottom span{flex:1;font-size:4.5cqw;gap:1.5cqw}
+.premium-flagship .premium-phone .phone-bottom svg{width:8cqw;height:8cqw}
+
+/* Physical-device acceptance: preserve zoom accessibility and native select semantics. */
+.nestly-app-layer select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237e7188' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-inline-end:32px}
+.nestly-app-layer details>summary{list-style:none;position:relative;padding-inline-end:32px;min-height:44px;align-content:center}
+.nestly-app-layer details>summary::-webkit-details-marker{display:none}
+.nestly-app-layer details>summary::after{content:'';position:absolute;right:12px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.nestly-app-layer details[open]>summary::after{transform:translateY(-20%) rotate(225deg)}
+.nestly-app-layer details>summary:has(>svg)::after{display:none}
+.nestly-app-layer details>summary:focus-visible{outline:2px solid var(--nestly-primary);outline-offset:3px}
+.life-account .appearance-panel{margin-block:16px;padding:12px;border:1px solid var(--nestly-control-border);border-radius:12px}
+.life-account .appearance-panel h2{font-size:16px;margin:0 0 8px}
+.nestly-guest-orders{max-width:480px;margin:24px auto;text-align:center;display:grid;justify-items:center;gap:12px;padding:24px}
+.market-filters{min-width:0}.market-filters .commerce-choice-list{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0;padding-block:4px;scrollbar-width:thin}.market-filters .commerce-choice-list button{flex:none;white-space:nowrap}
+@media(max-width:760px){.nestly-app-layer :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){font-size:16px!important}.premium-student .campus-searchbar,.campus-searchbar{padding:8px;row-gap:6px}.campus-searchbar .campus-search-location{padding-bottom:6px}.campus-searchbar .campus-search-query{padding-block:3px}.campus-searchbar button{justify-self:end}.market-filters:not(.market-meal-filters) .commerce-choice-list{flex:1 1 100%}}
+
+.nestly-home-workspaces{display:grid;gap:6px;margin-block:12px 16px}.nestly-home-workspaces a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 12px;border:1px solid var(--nestly-control-border);border-radius:12px;text-decoration:none;color:var(--nestly-ink)}
+
+/* Focused HCD follow-up: common spacing, readable controls, safe content endings. */
+.life-account .appearance-panel{border:0;border-top:1px solid var(--nestly-control-border);border-radius:0;padding:14px 0 4px;margin-block:18px 8px}
+.nestly-workspace-group{margin-block:16px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--nestly-primary) 7%,var(--nestly-surface))}
+.nestly-workspace-group h3,.nestly-personal-heading{font-size:14px;margin:0 0 6px;color:var(--nestly-muted)}
+.nestly-home-workspaces a>span{flex:1;margin-inline:8px}
+.commerce-campus-picker{position:relative}.commerce-campus-picker select{background-image:none!important;padding-inline-end:30px!important}.commerce-campus-picker:after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.commerce-cart-origin{display:grid!important;grid-template-columns:18px minmax(0,1fr);align-items:start!important;gap:6px 8px!important}.commerce-cart-origin .cart-campus-name{border:0;padding:0;margin:0;font-weight:400;overflow-wrap:anywhere}.commerce-cart-origin .cart-merchant-name{grid-column:2;border:0;padding:0;margin:0}
+.cart-delivery-error{border-style:solid!important}.cart-delivery-error button{min-height:44px}
+.nestly-app-layer details>summary:focus-visible{border-radius:8px;outline-offset:2px}
+.commerce-nomination input{border-color:var(--nestly-control-border)!important}
+.commerce-product-grid .commerce-product,.student-meals-grid .student-meal{display:flex;flex-direction:column;height:100%;min-width:0}.hcd-product-info,.student-meal>div{display:flex;flex-direction:column;flex:1;min-width:0}.commerce-product-price,.student-meal>div>strong{margin-top:auto}.hcd-product-info h3,.student-meal h3{overflow-wrap:anywhere}
+@media(max-width:760px){.premium-student .student-welcome{padding-block:26px 12px}.premium-student .hcd-home-search h1{margin:0 0 18px}.premium-student .campus-searchbar{padding:12px;row-gap:6px}.premium-student .campus-searchbar .campus-search-location,.premium-student .campus-searchbar .campus-search-query{min-height:48px}.nestly-app-layer .life-account{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}.market-filters .commerce-choice-list{scroll-padding-inline:8px;mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 12px),transparent 100%)}}
+
+/* Phase 8: two storefronts, neutral image fallback, legible order actions. */
+.student-home .hcd-home-aisles .student-verticals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:4px 0 12px}
+.student-home .hcd-home-aisles .student-verticals a{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left;min-width:0;padding:12px;background:var(--nestly-surface);border:1px solid var(--nestly-control-border);border-radius:14px}
+.student-home .hcd-home-aisles .student-verticals strong{white-space:normal;overflow-wrap:normal;color:var(--nestly-ink)}
+.shop-product-photo.shop-photo-empty,.commerce-product .shop-product-photo.shop-photo-empty{background:var(--nestly-mist);color:var(--nestly-muted);border:1px solid var(--nestly-control-border)}
+.store.life-page .nestly-guest-orders a.life-main-action{background:var(--nestly-primary);color:var(--nestly-on-primary);border:1px solid transparent;text-decoration:none;padding:11px 18px;margin-top:0}
+.store.life-page .nestly-guest-orders a:not(.life-main-action){color:var(--nestly-primary);margin-top:0}
+.appearance-compact button[role=switch]{position:relative;cursor:pointer}
+.appearance-compact button[role=switch]::after{content:'';position:absolute;inset:-8px 0}
+.appearance-compact button:focus-visible{outline:3px solid var(--nestly-primary);outline-offset:4px}
+@media(max-width:360px){.student-home .hcd-home-aisles .student-verticals a{gap:8px;padding:8px}.student-home .hcd-home-aisles .student-verticals img{width:42px;flex-shrink:0}}
+
+/* Keep both flagship collections in view without towering campaign panels. */
+.premium-flagship .flagship-collections .flagship-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.premium-flagship .flagship-collections .flagship-category{grid-column:auto;min-height:clamp(180px,20vw,290px)}
+.premium-flagship .flagship-collections .collection-copy h3{font-size:clamp(19px,3vw,30px);margin:0 0 6px}
+.home-product[data-category]:not([data-category="eats"]) img.shop-product-photo{object-fit:contain;background:var(--nestly-mist)}
+.home-product>div:last-child{padding:7px 2px}
+.home-product h4{margin:4px 0}
+@media(max-width:760px){
+ .premium-flagship .flagship-collections .flagship-category{min-height:clamp(122px,35vw,214px)}
+ .premium-flagship .flagship-collections .collection-copy{padding:11px}
+ .premium-flagship .flagship-collections .collection-copy h3{font-size:clamp(17px,5vw,21px)}
+}
+
+.premium-flagship .home-product-grid{gap:15px}
+.premium-flagship .home-product[data-category="eats"] img.shop-product-photo,
+.premium-student .student-meal img.shop-product-photo,
+.premium-flagship .phone-meal-grid img.shop-product-photo{object-position:50% 37%}
+@media(min-width:1050px){
+ .premium-flagship .home-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.premium-flagship .home-product,.premium-flagship .home-product>div:last-child{display:flex;flex-direction:column;min-width:0}
+.premium-flagship .home-product>div:last-child{flex:1}
+.premium-flagship .home-product h4{overflow-wrap:anywhere}
+.premium-flagship .home-product strong{margin-top:auto}
+
+/* Framing uses the same licensed originals from the API on site, preview and app. */
+.premium-flagship .home-product[data-category="eats"] img[data-photo-framing="lower-meal"],
+.premium-student .student-meal img[data-photo-framing="lower-meal"],
+.premium-flagship .phone-meal-grid img[data-photo-framing="lower-meal"]{object-position:50% 70%}
+.premium-flagship .home-product[data-category]:not([data-category="eats"]) img[data-photo-framing="balanced-care"]{object-fit:cover;object-position:center}
+.premium-flagship .home-product[data-category]:not([data-category="eats"]) img[data-photo-framing="lower-care"]{object-fit:cover;object-position:50% 100%}
