@@ -34,3 +34,8 @@ class CaseMessage(models.Model):
     actor=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     body=models.CharField(max_length=1000)
     created_at=models.DateTimeField(auto_now_add=True)
+
+
+class CampusControl(models.Model):
+    campus=models.OneToOneField('campuses.Campus',on_delete=models.PROTECT)
+    version=models.PositiveIntegerField(default=1)

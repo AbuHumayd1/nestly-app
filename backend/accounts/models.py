@@ -10,6 +10,7 @@ class RoleAssignment(models.Model):
         MERCHANT = "merchant", "Merchant"
         RUNNER = "runner", "Runner"
         OPERATIONS = "operations", "Operations"
+        EXECUTIVE = "executive", "Executive (read only)"
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="role_assignments")
     campus = models.ForeignKey("campuses.Campus", on_delete=models.PROTECT)
     role = models.CharField(max_length=20, choices=Role.choices)

@@ -130,6 +130,8 @@ class VerifyRunner(PrivateDeliveryResponse,APIView):
         r.verified=s.validated_data["verified"]
         if not r.verified:r.available=False
         r.save(update_fields=["verified","available"])
+        from experience.services import log
+        log(r.campus_id,request.user,'runner.verify',f'runner:{r.pk}',{'verified':r.verified})
         return Response(RunnerSerializer(r).data)
 
 class BatchItem(serializers.Serializer):
