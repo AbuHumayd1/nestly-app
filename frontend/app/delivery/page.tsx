@@ -40,7 +40,7 @@ export default function DeliveryWorkspace(){
   <div className="ops-panel ops-delivery-settings">
    <div className="ops-delivery-scope">
    <div className="categories ops-toolbar" role="group" aria-label="Workspace">{['customer','merchant','runner','operations'].map(m=><button key={m} aria-pressed={mode===m} onClick={()=>{if(mode===m)return;setMode(m);setSelected(null);setPoints([]);setOrders([]);setProfile(null);setProfileCampus('');setRunners([]);setGroup([])}}>{m}</button>)}</div>
-   <div className="ops-field"><label htmlFor="delivery-campus">Campus</label><select id="delivery-campus" value={campus} onChange={e=>{setCampus(e.target.value);setPoints([]);setOrders([]);setProfile(null);setProfileCampus('');setRunners([]);setSelected(null);setGroup([])}}>
+   <div className="ops-field"><label htmlFor="delivery-campus">Campus</label><select id="delivery-campus" value={campus} onChange={e=>{if(e.target.value===campus)return;setCampus(e.target.value);setPoints([]);setOrders([]);setProfile(null);setProfileCampus('');setRunners([]);setSelected(null);setGroup([])}}>
     <option value="">Choose campus</option>{campuses.map(c=><option key={c.slug} value={c.slug}>{c.name}</option>)}
    </select></div>
    </div>
