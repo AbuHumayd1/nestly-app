@@ -12,6 +12,12 @@ from marketplace.views import Pages
 from .models import Runner,Delivery
 from .services import request_delivery,transition,BUSY,assign_batch
 
+class PrivateDeliveryResponse:
+    def finalize_response(self,request,response,*args,**kwargs):
+        response=super().finalize_response(request,response,*args,**kwargs)
+        response['Cache-Control']='private, no-store'
+        return response
+
 class RunnerSerializer(serializers.ModelSerializer):
     username=serializers.CharField(source="user.username",read_only=True)
     class Meta:
@@ -43,16 +49,21 @@ class ActionInput(serializers.Serializer):
     version=serializers.IntegerField(min_value=1)
     runner=serializers.IntegerField(min_value=1,required=False)
     note=serializers.CharField(max_length=300,required=False,allow_blank=True)
-class Deliveries(generics.ListAPIView):
+class Deliveries(PrivateDeliveryResponse,generics.ListAPIView):
     serializer_class=DeliverySerializer
     pagination_class=Pages
     def get_queryset(self):
-        return scoped(self.request.user)
+        rows=scoped(self.request.user)
+        campus=self.request.query_params.get('campus','')
+        if campus:
+            campus=serializers.SlugField(max_length=100).run_validation(campus)
+            rows=rows.filter(order__campus__slug=campus)
+        return rows
     def post(self,request):
         s=DeliveryInput(data=request.data);s.is_valid(raise_exception=True)
         d,created=request_delivery(request.user,s.validated_data["order"],s.validated_data["point"])
         return Response(DeliverySerializer(d).data,status=201 if created else 200)
-class DeliveryDetail(APIView):
+class DeliveryDetail(PrivateDeliveryResponse,APIView):
     def get(self,request,pk):
         d=get_object_or_404(scoped(request.user),pk=pk)
         data=DeliverySerializer(d).data
@@ -64,7 +75,7 @@ class DeliveryDetail(APIView):
         a=s.validated_data
         d=transition(request.user,pk,a["action"],a["version"],a.get("runner"),a.get("note",""))
         return Response(DeliverySerializer(d).data)
-class Points(APIView):
+class Points(PrivateDeliveryResponse,APIView):
     def get(self,request,slug):
         campus=get_object_or_404(Campus,slug=slug,active=True)
         if not has_campus_role(request.user,campus.pk,"customer"):
@@ -72,7 +83,7 @@ class Points(APIView):
         return Response({"enabled":campus.internal_runner_allowed,"results":list(CollectionPoint.objects.filter(campus=campus,active=True).order_by("name").values("id","name")[:200])})
 class AvailabilityInput(serializers.Serializer):
     available=serializers.BooleanField()
-class MyRunner(APIView):
+class MyRunner(PrivateDeliveryResponse,APIView):
     def get(self,request,slug):
         campus=get_object_or_404(Campus,slug=slug,active=True)
         if not has_campus_role(request.user,campus.pk,"runner"):
@@ -95,7 +106,7 @@ class MyRunner(APIView):
             raise Conflict("Finish active assignment first.")
         r.available=available;r.save(update_fields=["available"])
         return Response(RunnerSerializer(r).data)
-class Runners(generics.ListAPIView):
+class Runners(PrivateDeliveryResponse,generics.ListAPIView):
     serializer_class=RunnerSerializer
     pagination_class=Pages
     def get_queryset(self):
@@ -105,7 +116,7 @@ class Runners(generics.ListAPIView):
         return Runner.objects.filter(campus=campus).select_related("user").order_by("id")
 class VerifyInput(serializers.Serializer):
     verified=serializers.BooleanField()
-class VerifyRunner(APIView):
+class VerifyRunner(PrivateDeliveryResponse,APIView):
     @transaction.atomic
     def post(self,request,pk):
         r=get_object_or_404(Runner.objects.select_for_update(),pk=pk)
@@ -123,7 +134,7 @@ class BatchItem(serializers.Serializer):
 class BatchInput(serializers.Serializer):
     runner=serializers.IntegerField(min_value=1)
     deliveries=BatchItem(many=True,min_length=2,max_length=4)
-class Batches(APIView):
+class Batches(PrivateDeliveryResponse,APIView):
     def post(self,request):
         s=BatchInput(data=request.data);s.is_valid(raise_exception=True)
         data=s.validated_data

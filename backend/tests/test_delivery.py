@@ -104,3 +104,18 @@ def test_concurrent_runner_assignment(setup_delivery):
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sorted(pool.map(assign,deliveries))==["assigned","conflict"]
     assert Delivery.objects.filter(runner=runner,state="assigned").count()==1
+
+
+def test_delivery_queue_campus_filter_only_narrows_authorised_records(setup_delivery):
+    from delivery.services import request_delivery
+    users,campus,point,order=setup_delivery
+    record_verified_event(order.payment.reference,'queue-campus-payment',10000,'NGN')
+    request_delivery(users['customer'],order.pk,point.pk)
+    c=APIClient();c.force_authenticate(users['customer'])
+    url='/api/v1/deliveries/'
+    response=c.get(url+'?campus='+campus.slug)
+    assert response.status_code==200 and response.json()['count']==1
+    assert response['Cache-Control']=='private, no-store'
+    assert c.get(url+'?campus=unassigned').json()['count']==0
+    assert c.get(url+'?campus=invalid%20slug').status_code==400
+    c.force_authenticate(users['outsider']);assert c.get(url+'?campus='+campus.slug).json()['count']==0

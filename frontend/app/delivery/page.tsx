@@ -1,21 +1,28 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
-import {read,write} from '../lib/session';
+import {read as readApi,write as writeApi} from '../lib/session';
+import {useSession} from '../lib/session-context';
 import {OpsWorkspace,OpsSignIn,OpsPanel,OpsStatus,OpsEmpty,OpsFeedback} from '../components/ops-workspace';
 type Campus={slug:string;name:string};
 type Runner={id:number;username:string;verified:boolean;available:boolean};
 type Delivery={id:number;order:string;point_name:string;mode?:string;batch?:number|null;runner:number|null;state:string;version:number;history?:{action:string;state:string;created_at:string}[]};
 type Order={id:string;state:string;campus:number};
 export default function DeliveryWorkspace(){
+ const identity=useSession(),generation=useRef(0);
+ const [loadedScope,setLoadedScope]=useState('');
  const [group,setGroup]=useState<number[]>([]);
  const [campuses,setCampuses]=useState<(Campus&{id:number})[]>([]),[campus,setCampus]=useState(''),[mode,setMode]=useState('customer'),[deliveries,setDeliveries]=useState<Delivery[]>([]),[orders,setOrders]=useState<Order[]>([]),[points,setPoints]=useState<{id:number;name:string}[]>([]),[runners,setRunners]=useState<Runner[]>([]),[profile,setProfile]=useState<Runner|null>(null),[profileCampus,setProfileCampus]=useState(''),[order,setOrder]=useState(''),[point,setPoint]=useState(''),[runner,setRunner]=useState(''),[selected,setSelected]=useState<Delivery|null>(null),[note,setNote]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[page,setPage]=useState(1),[next,setNext]=useState(false);
- async function run(fn:()=>Promise<void>){setBusy(true);setMessage('');try{await fn()}catch(e){setMessage((e as Error).message)}finally{setBusy(false)}}
- async function load(p=page){const d=await read('/api/v1/deliveries/?page='+p);setDeliveries(d.results);setNext(Boolean(d.next))}
- useEffect(()=>{read('/api/v1/campuses/').then(d=>setCampuses(d.results)).catch(()=>setMessage('Campus list unavailable.'));load(1).catch(()=>setMessage('Sign in to access delivery records.'))},[]);
- async function loadRole(){if(!campus)return;setPoints([]);setOrders([]);setRunners([]);setProfile(null);setProfileCampus('');setOrder('');setPoint('');setRunner('');if(mode==='customer'){const p=await read('/api/v1/campuses/'+campus+'/collection-points/');if(!p.enabled)throw Error('Internal delivery unavailable at this campus.');setPoints(p.results);const d=await read('/api/v1/orders/');setOrders(d.results.filter((o:Order)=>o.state==='paid'&&o.campus===campuses.find(c=>c.slug===campus)?.id));}else if(mode==='runner'){setProfile(await read('/api/v1/campuses/'+campus+'/runner/'));setProfileCampus(campus)}else if(mode==='operations'){setRunners((await read('/api/v1/campuses/'+campus+'/runners/')).results)}}
+ async function read(path:string){const request=generation.current;const data=await readApi(path);if(request!==generation.current)throw Error('Workspace changed.');return data}
+ async function write(path:string,method:string,data?:object){const request=generation.current;const result=await writeApi(path,method,data,identity.username||undefined);if(request!==generation.current)throw Error('Workspace changed.');return result}
+ async function run(fn:()=>Promise<void>){const request=generation.current;setBusy(true);setMessage('');try{await fn()}catch(e){if(request===generation.current)setMessage((e as Error).message)}finally{if(request===generation.current)setBusy(false)}}
+ async function load(p=page){const d=await read('/api/v1/deliveries/?page='+p+(campus?'&campus='+encodeURIComponent(campus):''));setDeliveries(d.results);setNext(Boolean(d.next))}
+ useEffect(()=>{readApi('/api/v1/campuses/').then(d=>setCampuses(d.results)).catch(()=>setMessage('Campus list unavailable.'))},[]);
+ async function loadRole(){if(!campus||!campuses.some(c=>c.slug===campus))return;setPoints([]);setOrders([]);setRunners([]);setProfile(null);setProfileCampus('');setOrder('');setPoint('');setRunner('');if(mode==='customer'){const p=await read('/api/v1/campuses/'+campus+'/collection-points/');if(!p.enabled)throw Error('Internal delivery unavailable at this campus.');setPoints(p.results);const d=await read('/api/v1/orders/');setOrders(d.results.filter((o:Order)=>o.state==='paid'&&o.campus===campuses.find(c=>c.slug===campus)?.id));}else if(mode==='runner'){setProfile(await read('/api/v1/campuses/'+campus+'/runner/'));setProfileCampus(campus)}else if(mode==='operations'){setRunners((await read('/api/v1/campuses/'+campus+'/runners/')).results)}}
  const preferenceLoaded=useRef(false);
  useEffect(()=>{const saved=localStorage.getItem('nestly-delivery-campus');if(saved)setCampus(saved);preferenceLoaded.current=true},[]);
- useEffect(()=>{if(!campus||!preferenceLoaded.current||!campuses.some(c=>c.slug===campus))return;localStorage.setItem('nestly-delivery-campus',campus);void run(loadRole)},[campus,mode,campuses]);
+ useEffect(()=>{if(!campus||!preferenceLoaded.current||!campuses.some(c=>c.slug===campus))return;localStorage.setItem('nestly-delivery-campus',campus)},[campus,mode,campuses]);
+ const scopeKey=JSON.stringify([identity.username,identity.revision,campus,mode]);
+ useEffect(()=>{generation.current++;setLoadedScope('');setDeliveries([]);setOrders([]);setPoints([]);setRunners([]);setProfile(null);setProfileCampus('');setSelected(null);setGroup([]);setRunner('');setOrder('');setPoint('');setNote('');setMessage('');setBusy(false);setPage(1);setNext(false);if(identity.ready&&identity.authenticated){setLoadedScope(scopeKey);void run(async()=>{await load(1);await loadRole()})}return()=>{generation.current++}},[identity.ready,identity.authenticated,scopeKey,campuses]);
  useEffect(()=>{if(orders.length===1)setOrder(orders[0].id)},[orders]);
  useEffect(()=>{if(points.length===1)setPoint(String(points[0].id))},[points]);
  async function dispatchGroup(){const items=deliveries.filter(d=>group.includes(d.id)).map(d=>({id:d.id,version:d.version}));await write('/api/v1/delivery-batches/','POST',{runner:Number(runner),deliveries:items});setGroup([]);setSelected(null);await load();setMessage('Saver batch assigned.')}
@@ -25,6 +32,7 @@ export default function DeliveryWorkspace(){
  const saver=deliveries.filter(d=>d.state==='ready'&&d.mode==='saver');
  const availableRunners=runners.filter(r=>r.verified&&r.available);
  return <OpsWorkspace path="/delivery" title="Delivery workspace" description="Track fulfilment and manage campus deliveries." action={<OpsSignIn/>}>
+  {!identity.ready?<OpsFeedback>Checking your account…</OpsFeedback>:!identity.authenticated?<OpsEmpty>Sign in to access delivery records.</OpsEmpty>:loadedScope!==scopeKey?<OpsFeedback>Loading your workspace…</OpsFeedback>:<>
   <div className="ops-panel ops-delivery-settings">
    <div className="ops-delivery-scope">
    <div className="categories ops-toolbar" role="group" aria-label="Workspace">{['customer','merchant','runner','operations'].map(m=><button key={m} aria-pressed={mode===m} onClick={()=>{if(mode===m)return;setMode(m);setSelected(null);setPoints([]);setOrders([]);setProfile(null);setProfileCampus('');setRunners([]);setGroup([])}}>{m}</button>)}</div>
@@ -76,5 +84,6 @@ export default function DeliveryWorkspace(){
     {runners.map(r=><article className="ops-row" key={r.id}><div><h3>{r.username}</h3><OpsStatus state={r.verified?'Verified':'Pending'}/></div><button disabled={busy} onClick={()=>run(async()=>{await write('/api/v1/runners/'+r.id+'/verify/','POST',{verified:!r.verified});await loadRole()})}>{r.verified?'Revoke verification':'Verify runner'}</button></article>)}
    </OpsPanel>
   </>}
+ </>}
  </OpsWorkspace>
 }
