@@ -19,7 +19,7 @@ export default function AppShell({children}:{children:React.ReactNode}){
  const links=studentNavigation.map(link=>link.href==='/home'?{...link,href:home}:link);
  const active=(href:string)=>href==='/orders'?/^\/(orders|refunds)(\/|$)/.test(path):href==='/services'?/^\/(services|family|rewards)(\/|$)/.test(path):href==='/store'?/^\/(store|eats|products|shops)(\/|$)/.test(path):href==='/'?path==='/':path===href||path.startsWith(href+'/');
  const navLinks=links.map(({href,label})=><Link key={href} href={href} aria-current={active(href)?'page':undefined} onClick={()=>setOpen(false)}>{label}</Link>);
- const withBottom=Boolean(auth.authenticated||installed);
+ const withBottom=Boolean(auth.authenticated||installed)&&path!=='/pay';
  const isPublicHome=path==='/'&&!withBottom;
  const desktopLinks=isPublicHome
   ? links.map(link=>({...link,label:link.href==='/eats'?'Nestly Eats':link.href==='/care'?'Nestly Care':link.label}))
@@ -40,5 +40,5 @@ export default function AppShell({children}:{children:React.ReactNode}){
    <Link href="/services" onClick={()=>setOpen(false)}>Gifts &amp; bundles</Link>
    <Link href="/family" onClick={()=>setOpen(false)}>Family & sponsorship</Link>
   </nav>
- </header><div key={auth.revision} id="nestly-content" className={withBottom?'nestly-content-with-bottom':''} tabIndex={-1}>{children}</div>{withBottom&&<nav className="nestly-bottom-nav" aria-label="Student navigation">{links.map(({href,label,icon})=><Link key={href} href={href} aria-current={active(href)?'page':undefined}><span className="nestly-tab-icon" aria-hidden="true"><Icon name={icon} size={21}/></span><span>{label}</span></Link>)}</nav>}</>;
+ </header><div key={path==='/pay'?'guest-payment':auth.revision} id="nestly-content" className={withBottom?'nestly-content-with-bottom':''} tabIndex={-1}>{children}</div>{withBottom&&<nav className="nestly-bottom-nav" aria-label="Student navigation">{links.map(({href,label,icon})=><Link key={href} href={href} aria-current={active(href)?'page':undefined}><span className="nestly-tab-icon" aria-hidden="true"><Icon name={icon} size={21}/></span><span>{label}</span></Link>)}</nav>}</>;
 }

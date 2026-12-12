@@ -21,7 +21,7 @@ test('compiled Worker serves authenticated pages and assets while rejecting anon
       await delay(500);
     }
     assert.ok(ready, `Worker did not start: ${logs}`);
-    for (const path of ['/', '/eats', '/cart', '/products/test/1', '/shops/test/1', '/offline.html', '/sw.js', '/manifest.webmanifest']) {
+    for (const path of ['/', '/pay', '/eats', '/cart', '/products/test/1', '/shops/test/1', '/offline.html', '/sw.js', '/manifest.webmanifest']) {
       const denied = await fetch(origin+path);
       assert.equal(denied.status, 401, path);
       assert.equal(denied.headers.get('Cache-Control'), 'no-store');
@@ -56,7 +56,7 @@ test('compiled Worker explicitly serves public preview but keeps media and backe
       await delay(500);
     }
     assert.ok(ready, `Public preview Worker did not start: ${logs}`);
-    for (const [path,status] of [['/',200],['/offline.html',200],['/sw.js',200],['/manifest.webmanifest',200],['/media',404],['/media/sample.jpg',404],['/api/v1/session/',503]]) {
+    for (const [path,status] of [['/',200],['/pay',200],['/offline.html',200],['/sw.js',200],['/manifest.webmanifest',200],['/media',404],['/media/sample.jpg',404],['/api/v1/session/',503]]) {
       const response = await fetch(origin+path);
       assert.equal(response.status, status, path);
       assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow, noarchive');

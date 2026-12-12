@@ -1,6 +1,6 @@
-# Nestly source publication candidate
+# Nestly application
 
-A sanitized source snapshot for owner review. This is not clearance to publish or deploy. The original private repository and its history remain separate.
+Sanitized application source. Publication does not authorise deployment. The original private repository and its history remain separate.
 
 This candidate retains the official logo geometry and Inter/Lato fonts with their bundled SIL Open Font License notices. Uncleared campaign/product photography is omitted and replaced by neutral original SVG previews. These source-only previews are not the accepted staging appearance. Runtime product photographs require separately licensed, approved uploads; never use private documents as public media.
 

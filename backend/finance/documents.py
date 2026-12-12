@@ -40,7 +40,7 @@ class OrderDocument(APIView):
         meta=[("Customer",order.customer.get_full_name() or order.customer.username),("Merchant",order.merchant.name),("Campus",order.campus.name),("Order reference",order.pk),("Order status",order.state.title()),("Created",date(order.created_at))]
         if receipt:
             meta.extend([("Verified at",date(order.payment.verified_at)),("Payment reference",order.payment.reference),("Payment method","Test payment adapter")])
-            meta.append(("Payment attributed to",order.payment.payer.username if order.payment.payer_id else order.customer.username))
+            meta.append(("Payment attributed to",'Guest family payer (identity unverified; simulation)' if hasattr(order.payment,'guest_attribution') else order.payment.payer.username if order.payment.payer_id else order.customer.username))
         if quote:meta.append(("Collection point",quote.point.name))
         if kind=="invoice":meta.append(("Reservation expires",date(order.expires_at)))
         url=request.build_absolute_uri(reverse("verify-receipt",kwargs={"pk":order.pk})) if receipt else None

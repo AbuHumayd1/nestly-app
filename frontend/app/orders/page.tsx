@@ -4,6 +4,7 @@ import {read,write} from '../lib/session';
 import {useSession} from '../lib/session-context';
 import {LifeEmpty,LifeHero,LifeLink,LifeSection,lifeMoney,lifeState} from '../components/life-journey';
 import {Icon} from '../components/shop-ui';
+import GuestPaymentLinks from '../components/guest-payment-links';
 import '../components/collection-journeys.css';
 type Order={delivery_fee_kobo?:number;merchant_name?:string;item_name?:string|null;other_items?:number;created_at?:string;id:string;state:string;total_kobo:number;expires_at:string;payment_reference?:string;payment_state?:string;payment_mode?:string;lines?:{product_id:number;name:string;quantity:number;unit_kobo:number}[]};
 const orderState=(state:string)=>state==='pending'?'Awaiting payment':lifeState(state);
@@ -77,6 +78,7 @@ export default function Orders(){
        {selected.state==='paid'&&selected.payment_state==='verified'&&<a className="document-link" href={'/api/v1/orders/'+selected.id+'/documents/receipt.pdf'}>Payment receipt (PDF)</a>}
       </div>
       {selected.state==='pending'&&<button type="button" disabled={busy===selected.id} onClick={()=>void cancel(selected.id)}>Cancel unpaid order</button>}
+      <GuestPaymentLinks key={selected.id} order={selected.id} canCreate={selected.state==='pending'}/>
       <div className="life-actions"><LifeLink href="/family">Invite a family sponsor</LifeLink><LifeLink href="/delivery">Delivery workspace</LifeLink></div>
      </LifeSection>:!guest?<LifeSection id="order-help" title="Order help">
       <div className="life-actions"><LifeLink href="/family">Invite a family sponsor</LifeLink><LifeLink href="/delivery">Delivery workspace</LifeLink></div>
