@@ -37,7 +37,7 @@ def order_data(order):
         lines=list(order.lines.values("product_id","name","quantity","unit_kobo"))
     return {"id":str(order.pk),"state":order.state,"total_kobo":order.total_kobo,
         "expires_at":order.expires_at,"payment_reference":str(order.payment.reference),
-        "payment_state":order.payment.state,"payment_mode":"disabled" if not os.getenv("NESTLY_TEST_PAYMENT_SECRET") else "test",
+        "payment_state":order.payment.state,"payment_mode":"test" if os.getenv("NESTLY_TEST_PAYMENT_SECRET") or (order.payment.state=="verified" and hasattr(order.payment,"guest_attribution")) else "disabled",
         "lines":lines}
 
 class OrderSerializer(serializers.ModelSerializer):

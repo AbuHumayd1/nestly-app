@@ -53,3 +53,32 @@ class PaymentEvent(models.Model):
     currency=models.CharField(max_length=3)
     outcome=models.CharField(max_length=32)
     created_at=models.DateTimeField(auto_now_add=True)
+
+
+class GuestPaymentLink(models.Model):
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    order=models.ForeignKey(Order,on_delete=models.PROTECT,related_name='guest_payment_links')
+    token_digest=models.CharField(max_length=64,unique=True)
+    amount_kobo=models.PositiveBigIntegerField()
+    expires_at=models.DateTimeField()
+    state=models.CharField(max_length=12,default='active',choices=[('active','Active'),('revoked','Revoked'),('paid','Paid')])
+    consumed_key=models.UUIDField(null=True)
+    receipt=models.UUIDField(default=uuid.uuid4,editable=False,unique=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    paid_at=models.DateTimeField(null=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['order'],condition=Q(state='active'),name='one_active_guest_payment_link'),models.CheckConstraint(condition=Q(amount_kobo__gt=0),name='guest_link_positive_amount'),models.CheckConstraint(condition=Q(state__in=['active','revoked','paid']),name='guest_link_valid_state')]
+
+class GuestPaymentAttribution(models.Model):
+    payment=models.OneToOneField(Payment,on_delete=models.PROTECT,related_name='guest_attribution')
+    link=models.OneToOneField(GuestPaymentLink,on_delete=models.PROTECT,related_name='attribution')
+    amount_kobo=models.PositiveBigIntegerField()
+    environment=models.CharField(max_length=16,default='simulation')
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.CheckConstraint(condition=Q(amount_kobo__gt=0,environment='simulation'),name='guest_attribution_simulation_only')]
+
+
+class GuestPaymentRevocation(models.Model):
+    link=models.OneToOneField(GuestPaymentLink,on_delete=models.PROTECT,related_name='revocation')
+    created_at=models.DateTimeField(auto_now_add=True)

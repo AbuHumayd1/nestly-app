@@ -19,6 +19,8 @@ def invite_sponsor(actor,order_id,username):
     order=get_object_or_404(Order.objects.select_for_update(),pk=order_id,customer=actor)
     if not has_campus_role(actor,order.campus_id,"customer"):raise PermissionDenied()
     if order.state!="pending" or order.expires_at<=timezone.now():raise Conflict("Only a current unpaid cart can be shared.")
+    from orders.models import GuestPaymentLink
+    if GuestPaymentLink.objects.filter(order=order,state='active',expires_at__gt=timezone.now()).exists():raise Conflict('Revoke the guest payment link before inviting a named sponsor.')
     sponsor=get_object_or_404(get_user_model(),username=username,is_active=True)
     if sponsor.pk in (actor.pk,order.merchant.owner_id):raise ValidationError("Choose an independent sponsor.")
     row,created=Sponsorship.objects.get_or_create(order=order,defaults={"sponsor":sponsor})
@@ -74,6 +76,9 @@ def attach_referral(actor,campus,code):
 
 
 def award_activity(order):
+    # An anonymous capability cannot establish independent payer identity.
+    # Do not award activity/referral points from unverifiable guest payments.
+    if hasattr(order.payment,'guest_attribution'):return
     # Same deterministic user lock order as attribution, including the reward recipient.
     # This avoids a foreign-key lock cycle with a simultaneous referral claim.
     referral=Referral.objects.filter(customer=order.customer,campus_id=order.campus_id).first()

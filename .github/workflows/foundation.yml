@@ -1,6 +1,7 @@
 name: Foundation CI
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -36,6 +37,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install --upgrade "pip>=26.2,<27"
       - run: python -m pip install -r requirements.txt
+      - name: Runner and dependency manifest
+        run: |
+          python -V
+          nproc
+          free -m
+          psql --version
+          python -m pip freeze
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate

@@ -138,7 +138,7 @@ def expire_one(order_id):
     return False
 
 @transaction.atomic
-def record_verified_event(reference,event_id,amount,currency):
+def record_verified_event(reference,event_id,amount,currency,*,guest_link=None,guest_key=None):
     # Called only by a trusted, authenticated test adapter; real gateway verification is not enabled.
     payment=Payment.objects.get(reference=reference)
     order=Order.objects.select_for_update().get(pk=payment.order_id)
@@ -165,9 +165,19 @@ def record_verified_event(reference,event_id,amount,currency):
         payment.state=Payment.State.VERIFIED
         from finance.models import Sponsorship
         sponsorship=Sponsorship.objects.filter(order=order,state="accepted").first()
-        payment.payer_id=sponsorship.sponsor_id if sponsorship else order.customer_id
+        if guest_link is not None:
+            from .models import GuestPaymentLink,GuestPaymentAttribution
+            if payment.currency!='NGN' or order.total_kobo!=amount or guest_key is None or guest_link.order_id!=order.pk or guest_link.state!='active' or guest_link.expires_at<=now or guest_link.amount_kobo!=amount or sponsorship:
+                raise Conflict('Invalid guest payment authority.')
+            payment.payer_id=None
+        else:
+            payment.payer_id=sponsorship.sponsor_id if sponsorship else order.customer_id
         payment.verified_at=now
         payment.save(update_fields=["state","verified_at","payer"])
+        if guest_link is not None:
+            guest_link.state='paid';guest_link.consumed_key=guest_key;guest_link.paid_at=now
+            guest_link.save(update_fields=['state','consumed_key','paid_at'])
+            GuestPaymentAttribution.objects.create(payment=payment,link=guest_link,amount_kobo=amount)
     if event.outcome!="verified" and payment.state!=Payment.State.VERIFIED:
         payment.state=Payment.State.REVIEW
         payment.save(update_fields=["state"])

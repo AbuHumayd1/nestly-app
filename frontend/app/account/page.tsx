@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import {safeAccountNext} from '../lib/account-next';
 import {useRouter} from 'next/navigation';
 import {useState,type FormEvent} from 'react';
 import {roleWorkspaces} from '../lib/role-workspaces';
@@ -11,7 +12,7 @@ import {Icon,CampaignPhoto} from '../components/shop-ui';
 import '../flagship.css';
 import '../student.css';
 import '../components/life-journey.css';
-const nextPages=['/cart','/home','/orders','/store','/family','/services'];
+
 
 function AppearanceSettings(){return <section className="appearance-panel" aria-labelledby="appearance-heading"><h2 id="appearance-heading">Appearance</h2><ThemeControl settings/></section>;}
 
@@ -32,7 +33,7 @@ export default function Account(){
    await write('/api/v1/session/','POST',{username,password});
    setPassword('');await state.refresh();
    const next=new URLSearchParams(location.search).get('next')||'';
-   router.replace(nextPages.includes(next)?next:'/home');
+   router.replace(safeAccountNext(next));
   }catch(e){setError((e as Error).message)}
   finally{setBusy(false)}
  }

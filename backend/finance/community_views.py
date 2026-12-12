@@ -37,6 +37,11 @@ class Sponsorships(APIView):
 
 
 class SponsorshipAction(APIView):
+    def get(self,request,pk):
+        # A shared URL grants no access. Reuse precisely the existing actor scope.
+        response=Response(share_data(get_object_or_404(shares(request.user),pk=pk)))
+        response['Cache-Control']='private, no-store'
+        return response
     def post(self,request,pk):
         get_object_or_404(shares(request.user),pk=pk)
         return Response(share_data(sponsorship_action(request.user,pk,request.data.get("action"))))

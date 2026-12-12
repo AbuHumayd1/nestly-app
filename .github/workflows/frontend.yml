@@ -1,5 +1,8 @@
 name: Frontend CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -42,6 +45,7 @@ jobs:
       DJANGO_DEBUG: '1'
       POSTGRES_PASSWORD: ci-only-password
       NESTLY_TEST_SEED: '1'
+      NESTLY_GUEST_TEST_PAYMENTS_ENABLED: '1'
       CSRF_TRUSTED_ORIGINS: http://127.0.0.1:3000
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
