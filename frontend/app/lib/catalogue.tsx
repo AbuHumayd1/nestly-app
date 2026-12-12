@@ -3,7 +3,7 @@ import {createContext,useContext,useEffect,useState,Suspense,type ReactNode} fro
 import {useSearchParams} from 'next/navigation';
 export type Campus={id:number;name:string;slug:string};
 export type Product={id:number;name:string;description:string;category:string;price_kobo:number;merchant:number;merchant_name:string;image:string|null;featured:boolean;available?:boolean};
-export type Merchant={id:number;name:string;campus:number;featured:boolean};
+export type Merchant={id:number;name:string;campus:number;featured:boolean;description?:string;kind?:string;preparation_minutes?:number;open_now?:boolean};
 export type Tariff={mode:string;fee_kobo:number};
 export type Point={id:number;name:string};
 export type Page<T>={results:T[];next:string|null;count?:number};

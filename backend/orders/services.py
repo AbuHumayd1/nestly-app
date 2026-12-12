@@ -62,9 +62,11 @@ def _checkout_locked(customer,campus,lines,key,delivery=None,*,source=None,expec
     if len(products)!=len(quantities) or len({p.merchant_id for p in products})!=1:
         raise ValidationError("Checkout requires available products from one merchant.")
     # Merchant policy is read from the joined row while inventory remains locked.
-    merchant=Merchant.objects.select_for_update().only("pk","campus_id","approved","active").get(pk=products[0].merchant_id)
+    merchant=Merchant.objects.select_for_update().only("pk","campus_id","approved","active","accepting_orders","schedule_enabled").get(pk=products[0].merchant_id)
     if merchant.campus_id!=campus.pk or not merchant.approved or not merchant.active:
         raise ValidationError("Merchant unavailable.")
+    from marketplace.trading import is_accepting
+    if not is_accepting(merchant):raise Conflict('This shop is not accepting new orders right now.')
     if any(not p.active or p.stock<quantities[p.pk] for p in products):
         raise Conflict("Product unavailable or insufficient stock.")
     total=sum(p.price_kobo*quantities[p.pk] for p in products)

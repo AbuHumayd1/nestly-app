@@ -15,3 +15,14 @@ urlpatterns = [
     path("merchant/<int:pk>/products/", views.ManageProducts.as_view()),
     path("merchant/<int:pk>/products/<int:product_id>/", views.UpdateProduct.as_view()),
 ]
+
+from . import merchant_views as shops
+urlpatterns += [
+ path('merchant/applications/',shops.MyApplications.as_view()),
+ path('campuses/<slug:slug>/merchant-applications/',shops.CampusApplications.as_view()),
+ path('merchant/applications/<int:pk>/review/',shops.ApplicationReview.as_view()),
+ path('merchant/<int:pk>/profile/',shops.ShopProfile.as_view()),
+ path('merchant/<int:pk>/orders/',shops.IncomingOrders.as_view()),
+ path('merchant/<int:pk>/orders/<uuid:order_id>/',shops.FulfilOrder.as_view()),
+ path('merchant/<int:pk>/dashboard/',shops.ShopDashboard.as_view()),
+]

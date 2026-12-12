@@ -24,9 +24,11 @@ function WorkspaceIcon({name}:{name:string}){
 }
 
 export function OpsWorkspace({path,title,description,action,children}:{path:string;title:string;description:string;action?:ReactNode;children:ReactNode}){
+ const identity=useSession();
  return <main className="store ops-workspace">
   <nav className="ops-nav" aria-label="Workspace navigation">
    <span className="ops-nav-label" aria-hidden="true">Workspace</span>
+   {identity.roles?.includes('operations')&&<Link href="/operations" aria-current={path==='/operations'?'page':undefined}>Campus operations</Link>}
    {modules.map(m=><Link key={m.href} href={m.href} aria-current={m.href===path?'page':undefined}><WorkspaceIcon name={m.icon}/><span>{m.label}</span></Link>)}
   </nav>
   <header className="ops-hero">
