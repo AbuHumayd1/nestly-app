@@ -1,13 +1,15 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {read,write} from '../lib/session';
+import AccountWorkspace,{useAccountIO} from '../components/account-workspace';
 import Ledger from './ledger';
 import {OpsWorkspace,OpsSignIn,OpsPanel,OpsStatus,OpsEmpty,OpsFeedback} from '../components/ops-workspace';
 type Campus={id:number;name:string;slug:string};
 type Settlement={id:number;campus:number;beneficiary:number;kind:string;period_end:string;amount_kobo:number;state:string};
 const earningsLabel:Record<string,string>={gross:'Gross earnings',merchant:'Merchant earnings',runner:'Runner earnings',platform:'Platform earnings'};
 const money=(n:number)=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(n/100);
-export default function Finance(){
+export default function Finance(){return <AccountWorkspace title="Earnings & settlements" path="/finance" content={FinanceRecords} operational/>}
+function FinanceRecords(){
+ const {read,write}=useAccountIO();
  const [campuses,setCampuses]=useState<Campus[]>([]),[campus,setCampus]=useState(''),[rows,setRows]=useState<Settlement[]>([]),[totals,setTotals]=useState<Record<string,number>>({}),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[page,setPage]=useState(1),[next,setNext]=useState(false);
  async function load(p=page){const d=await read('/api/v1/settlements/?page='+p);setRows(d.results);setNext(Boolean(d.next))}
  async function run(fn:()=>Promise<void>){setBusy(true);setMessage('');try{await fn()}catch(e){setMessage((e as Error).message)}finally{setBusy(false)}}
@@ -43,6 +45,6 @@ export default function Finance(){
    </li>)}</ul>
    {(page>1||next)&&<div className="ops-pager"><button disabled={busy||page===1} onClick={()=>run(async()=>{await load(page-1);setPage(page-1)})}>Previous</button><span>Page {page}</span><button disabled={busy||!next} onClick={()=>run(async()=>{await load(page+1);setPage(page+1)})}>Next</button></div>}
   </OpsPanel>
-  <Ledger campus={campus}/>
+  <Ledger key={campus} campus={campus}/>
  </OpsWorkspace>
 }

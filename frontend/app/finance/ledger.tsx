@@ -1,9 +1,10 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {read,write} from '../lib/session';
+import {useAccountIO} from '../components/account-workspace';
 import {OpsPanel,OpsStatus,OpsEmpty,OpsFeedback} from '../components/ops-workspace';
 type Snapshot={balanced:boolean;postings:number;discrepancy_count:number;balances:Record<string,number>;discrepancies:{reference:string;kind:string}[];scheduled_runs:{kind:string;key:string;state:string;attempts:number;last_error:string}[];reviews:{reference:string;note:string}[]};
 export default function Ledger({campus}:{campus:string}){
+ const {read,write}=useAccountIO();
  const [data,setData]=useState<Snapshot|null>(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[note,setNote]=useState('');
  async function action(body:object){setBusy(true);try{await write('/api/v1/campuses/'+campus+'/ledger/','POST',body);await load();setMessage('Recorded. Discrepancies remain open until corrected.')}catch(e){setMessage((e as Error).message)}finally{setBusy(false)}}
  async function load(){setData(await read('/api/v1/campuses/'+campus+'/ledger/'))}

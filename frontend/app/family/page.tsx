@@ -1,10 +1,12 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
 import ShareFamilyInvitation from '../components/share-family-invitation';
-import {read,write} from '../lib/session';
+import AccountWorkspace,{useAccountIO} from '../components/account-workspace';
 import {LifeEmpty,LifeHero,LifeLink,LifeSection,lifeMoney} from '../components/life-journey';
 type Share={id:number;order:string;customer:string;sponsor:string;state:string;amount_kobo:number;payment_state:string;payment_reference:string|null};
-export default function Family(){
+export default function Family(){return <AccountWorkspace title="Family purchases" path="/family" content={FamilyRecords}/>}
+function FamilyRecords(){
+ const {read,write}=useAccountIO();
  const [orders,setOrders]=useState<{id:string;state:string}[]>([]),[order,setOrder]=useState(''),[sponsor,setSponsor]=useState(''),[shares,setShares]=useState<Share[]>([]),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[username,setUsername]=useState(''),[authenticated,setAuthenticated]=useState<boolean|null>(null);
  const [requested,setRequested]=useState(''),[linkError,setLinkError]=useState('');const focused=useRef(false),requestedRef=useRef('');
  useEffect(()=>{const id=new URLSearchParams(location.search).get('share')||'';if(/^[1-9]\d{0,17}$/.test(id)){requestedRef.current=id;setRequested(id)}},[]);

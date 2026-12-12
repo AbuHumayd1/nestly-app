@@ -1,6 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
-import {read} from '../lib/session';
+import AccountWorkspace,{useAccountIO} from '../components/account-workspace';
 import {OpsWorkspace,OpsSignIn,OpsPanel,OpsStatus,OpsEmpty,OpsFeedback} from '../components/ops-workspace';
 import {money} from '../lib/money';
 const paymentOutcomes:ReadonlyMap<string,string>=new Map([
@@ -11,7 +11,9 @@ const paymentOutcomes:ReadonlyMap<string,string>=new Map([
 const eventMoney=(value:number,currency:string)=>currency==='NGN'?money(value):currency+' '+new Intl.NumberFormat('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value/100);
 type Campus={slug:string;name:string};
 type Report={summary:{state:string;count:number;amount_kobo:number}[];review_count:number;review_events:{event_id:string;amount_kobo:number;currency:string;outcome:string}[]};
-export default function Reconciliation(){
+export default function Reconciliation(){return <AccountWorkspace title="Payment reconciliation" path="/reconciliation" content={ReconciliationRecords} operational/>}
+function ReconciliationRecords(){
+ const {read,write}=useAccountIO();
  const [campuses,setCampuses]=useState<Campus[]>([]),[campus,setCampus]=useState(''),[report,setReport]=useState<Report|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{read('/api/v1/campuses/').then(d=>setCampuses(d.results)).catch(e=>setError(e.message))},[]);
  async function load(){setError('');setBusy(true);setReport(null);try{setReport(await read('/api/v1/campuses/'+encodeURIComponent(campus)+'/reconciliation/'))}catch(e){setError((e as Error).message)}finally{setBusy(false)}}

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {read,write} from '../lib/session';
+import AccountWorkspace,{useAccountIO} from '../components/account-workspace';
 import {OpsWorkspace,OpsSignIn,OpsPanel,OpsStatus,OpsEmpty,OpsFeedback} from '../components/ops-workspace';
 type Order={id:string;state:string;total_kobo:number;created_at?:string;merchant_name?:string;item_name?:string;other_items?:number};
 type OrderLine={name:string;quantity:number};
@@ -8,11 +8,14 @@ const orderLabel=(o:Order)=>{const date=o.created_at?new Date(o.created_at):null
 type Refund={id:number;order:string;amount_kobo:number;reason:string;state:string;can_review:boolean;earned:Record<string,number>|null};
 const money=(n:number)=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(n/100);
 function Review({row,done}:{row:Refund;done:()=>Promise<void>}){
+ const {write}=useAccountIO();
  const [note,setNote]=useState(''),[stock,setStock]=useState('retain'),[amounts,setAmounts]=useState<Record<string,number>>({merchant:0,runner:0,platform:0}),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  async function act(action:string){setBusy(true);try{await write('/api/v1/refunds/'+row.id+'/','POST',{action,policy_note:note,stock_decision:stock,...(row.earned?{allocations:amounts}:{})});await done()}catch(e){setMessage((e as Error).message)}finally{setBusy(false)}}
  return <details open><summary>Review request</summary><div className="ops-form-secondary"><p>An independent reviewer must approve this request. Existing settlements do not change.</p><label>Reviewed policy decision<input maxLength={300} value={note} onChange={e=>setNote(e.target.value)}/></label><label>Stock disposition<select value={stock} onChange={e=>setStock(e.target.value)}><option value="retain">Retain stock (prepared / delivered goods)</option><option value="restock">Restore stock (full unprepared refund only)</option></select></label>{row.earned&&Object.keys(amounts).map(k=><label key={k}>{k} reversal (NGN)<input type="number" min="0" step="0.01" value={amounts[k]/100} onChange={e=>setAmounts({...amounts,[k]:Math.round(Number(e.target.value)*100)})}/></label>)}<div className="ops-actions"><button className="ops-primary" disabled={busy||!note.trim()} onClick={()=>act('simulate')}>Approve simulated refund</button><button disabled={busy} onClick={()=>act('reject')}>Reject refund</button></div>{message&&<OpsFeedback error>{message}</OpsFeedback>}</div></details>
 }
-export default function Refunds(){
+export default function Refunds(){return <AccountWorkspace title="Refunds" path="/refunds" content={RefundsRecords} operational/>}
+function RefundsRecords(){
+ const {read,write}=useAccountIO();
  const [orders,setOrders]=useState<Order[]>([]),[order,setOrder]=useState(''),[rows,setRows]=useState<Refund[]>([]),[reason,setReason]=useState(''),[amount,setAmount]=useState(0),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[page,setPage]=useState(1),[next,setNext]=useState(false);
  const [selection,setSelection]=useState<{id:string;lines:OrderLine[]}|null>(null);
  useEffect(()=>{
