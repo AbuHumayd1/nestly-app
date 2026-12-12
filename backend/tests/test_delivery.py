@@ -62,6 +62,13 @@ def test_delivery_lifecycle(setup_delivery):
     assert Delivery.objects.get(pk=pk).state=="delivered"
     assert DeliveryEvent.objects.filter(delivery_id=pk).count()==9
     assert c.get(url).data["history"][-1]["action"]=="confirm"
+    from experience.models import Feedback
+    from django.db import transaction,DatabaseError
+    feedback={'order':str(order.pk),'rating':5,'body':'Arrived safely'}
+    assert c.post('/api/v1/experience/feedback/',feedback,format='json').status_code==201
+    assert c.post('/api/v1/experience/feedback/',feedback,format='json').status_code==200
+    assert c.post('/api/v1/experience/feedback/',{**feedback,'rating':4},format='json').status_code==409
+    with pytest.raises(DatabaseError),transaction.atomic():Feedback.objects.filter(order=order).update(rating=1)
     login("outsider")
     assert c.get(url).status_code==404
 
@@ -157,3 +164,20 @@ def test_support_resolution_is_scoped_independent_and_versioned(setup_delivery):
     assert client.post(url,{'action':'resolve','body':'Checked campus information.','version':2},format='json').status_code==409
     assert client.post(url,{'action':'resolve','body':'Checked campus information.','version':1},format='json').status_code==200
     assert client.post(url,{'action':'message','body':'Late message'},format='json').status_code==409
+
+
+def test_repeat_order_uses_current_catalogue_and_cannot_copy_reservation(setup_delivery):
+    from marketplace.models import Product
+    from experience.models import NoticeOutbox
+    users,campus,point,order=setup_delivery;client=APIClient();client.force_authenticate(users['customer']);url=f'/api/v1/experience/orders/{order.pk}/repeat/'
+    assert not NoticeOutbox.objects.exists()
+    assert client.get(url).status_code==409
+    record_verified_event(order.payment.reference,'repeat-payment',10000,'NGN')
+    product=Product.objects.get(merchant=order.merchant);product.price_kobo=12000;product.save();stock=product.stock
+    response=client.get(url);assert response.status_code==200 and response.json()['items'][0]['product']['price_kobo']==12000
+    assert response.json()['can_feedback'] is False
+    product.refresh_from_db();assert product.stock==stock
+    client.force_authenticate(users['outsider']);assert client.get(url).status_code==404
+    client.force_authenticate(users['customer']);product.stock=0;product.save();assert client.get(url).json()['items']==[]
+    assert len(client.get(url).json()['unavailable'])==1
+    assert client.post('/api/v1/experience/feedback/',{'order':str(order.pk),'rating':5},format='json').status_code==403

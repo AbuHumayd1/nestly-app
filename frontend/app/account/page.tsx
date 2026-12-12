@@ -50,7 +50,7 @@ export default function Account(){
      <Link href="/home"><Icon name="home" size={19}/><span>Home & shopping</span><Icon size={16}/></Link>
     </nav>
     <nav className="account-links" aria-label="Account services">{[
-     ['/family','Family & sponsorship','heart'],['/services','Gifts & bundles','gift'],['/refunds','Refunds','bag'],['/rewards','Rewards & community','user']
+     ['/inbox','Updates & support','user'],['/family','Family & sponsorship','heart'],['/services','Gifts & bundles','gift'],['/refunds','Refunds','bag'],['/rewards','Rewards & community','user']
     ].map(([href,label,icon])=><Link key={href} href={href}><Icon name={icon} size={17}/><span>{label}</span><Icon size={16}/></Link>)}</nav>
     <AppearanceSettings/>
     <div className="life-account-footer"><small className="account-note">Preview only. Payments and payouts remain simulated.</small><button className="shop-button shop-button-dark life-account-signout" type="button" disabled={busy} onClick={signOut}>Sign out</button></div>

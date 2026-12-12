@@ -39,3 +39,40 @@ class CaseMessage(models.Model):
 class CampusControl(models.Model):
     campus=models.OneToOneField('campuses.Campus',on_delete=models.PROTECT)
     version=models.PositiveIntegerField(default=1)
+
+
+class NoticeOutbox(models.Model):
+    # Queue IDs deliberately have no FK locks on financial source transactions.
+    recipient_id=models.PositiveBigIntegerField()
+    campus_id=models.PositiveBigIntegerField()
+    source_key=models.CharField(max_length=128)
+    title=models.CharField(max_length=120)
+    body=models.CharField(max_length=240)
+    href=models.CharField(max_length=240)
+    created_at=models.DateTimeField(auto_now_add=True)
+    dispatched_at=models.DateTimeField(null=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['recipient_id','source_key'],name='notice_outbox_source_once')]
+        indexes=[models.Index(fields=['recipient_id','dispatched_at'],name='notice_outbox_pending_idx')]
+
+class Notice(models.Model):
+    recipient=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    campus=models.ForeignKey('campuses.Campus',on_delete=models.PROTECT)
+    source_key=models.CharField(max_length=128)
+    title=models.CharField(max_length=120)
+    body=models.CharField(max_length=240)
+    href=models.CharField(max_length=240)
+    created_at=models.DateTimeField(auto_now_add=True)
+    read_at=models.DateTimeField(null=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['recipient','source_key'],name='notice_source_once')]
+        indexes=[models.Index(fields=['recipient','read_at','created_at'],name='notice_inbox_idx')]
+
+class Feedback(models.Model):
+    order=models.OneToOneField('orders.Order',on_delete=models.PROTECT)
+    author=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    rating=models.PositiveSmallIntegerField()
+    body=models.CharField(max_length=500,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.CheckConstraint(condition=Q(rating__gte=1,rating__lte=5),name='feedback_rating_range')]
