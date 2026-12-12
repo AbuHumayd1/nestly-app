@@ -8,6 +8,12 @@ class Merchant(models.Model):
     approved = models.BooleanField(default=False)
     featured = models.BooleanField(default=False)
     active = models.BooleanField(default=False)
+    kind = models.CharField(max_length=12,default='mixed',choices=[('mixed','Existing mixed shop'),('eats','Eats kitchen'),('care','Care vendor'),('supplier','Bulk supplier')])
+    description = models.CharField(max_length=500,blank=True)
+    preparation_minutes = models.PositiveSmallIntegerField(default=20)
+    accepting_orders = models.BooleanField(default=True)
+    schedule_enabled = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
 
     class Meta:
         indexes = [models.Index(fields=["campus", "approved", "active"], name="merchant_visibility_idx")]
@@ -53,3 +59,27 @@ class PreviewCatalogueBatch(models.Model):
     evidence = models.JSONField(editable=False)
     applied_at = models.DateTimeField(auto_now_add=True)
     rolled_back_at = models.DateTimeField(editable=False, null=True)
+
+
+class MerchantHours(models.Model):
+    merchant=models.ForeignKey(Merchant,on_delete=models.CASCADE,related_name='hours')
+    day=models.PositiveSmallIntegerField()
+    opens_at=models.TimeField()
+    closes_at=models.TimeField()
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['merchant','day'],name='one_shop_hours_per_day'),models.CheckConstraint(condition=models.Q(day__lte=6),name='shop_hours_valid_day'),models.CheckConstraint(condition=~models.Q(opens_at=models.F('closes_at')),name='shop_hours_nonempty')]
+
+class MerchantApplication(models.Model):
+    applicant=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='merchant_applications')
+    campus=models.ForeignKey('campuses.Campus',on_delete=models.PROTECT)
+    key=models.UUIDField()
+    name=models.CharField(max_length=160)
+    kind=models.CharField(max_length=12,choices=[('eats','Eats kitchen'),('care','Care vendor'),('supplier','Bulk supplier')])
+    state=models.CharField(max_length=12,default='pending')
+    merchant=models.OneToOneField(Merchant,on_delete=models.PROTECT,null=True)
+    reviewer=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,null=True,related_name='+')
+    note=models.CharField(max_length=300,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    reviewed_at=models.DateTimeField(null=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['applicant','key'],name='merchant_application_replay'),models.UniqueConstraint(fields=['applicant','campus','kind'],condition=models.Q(state='pending'),name='one_pending_shop_kind'),models.CheckConstraint(condition=models.Q(state__in=['pending','approved','rejected']),name='merchant_application_valid_state')]

@@ -1,20 +1,26 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {useSession} from '../lib/session-context';
 import {read,session,write} from '../lib/session';
 import {OpsWorkspace,OpsPanel,OpsStatus,OpsEmpty,OpsFeedback} from '../components/ops-workspace';
-type Merchant={id:number;name:string};
+import {MerchantCentre,MerchantApplication} from './control-centre';
+
+type Merchant={id:number;name:string;kind?:string};
 type Item={id:number;name:string;description:string;category:string;price_kobo:number;stock:number;active:boolean;version:number;image:string|null};
 const blank={name:'',description:'',category:'eats',price_kobo:0,stock:0,active:false};
 export default function MerchantWorkspace(){
+ const identity=useSession();
+ const loadGeneration=useRef(0);
  const [editor,setEditor]=useState(false);const nameInput=useRef<HTMLInputElement>(null);
  const [auth,setAuth]=useState(false),[ready,setReady]=useState(false),[username,setUsername]=useState(''),[password,setPassword]=useState(''),[merchants,setMerchants]=useState<Merchant[]>([]),[merchant,setMerchant]=useState(0),[items,setItems]=useState<Item[]>([]),[editing,setEditing]=useState<Item|null>(null),[form,setForm]=useState(blank),[image,setImage]=useState<File|null>(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[page,setPage]=useState(1),[next,setNext]=useState(false);
- async function load(id:number,p=1){const d=await read('/api/v1/merchant/'+id+'/products/?page='+p);setItems(d.results);setNext(Boolean(d.next));}
+ async function load(id:number,p=1){const generation=++loadGeneration.current;const d=await read('/api/v1/merchant/'+id+'/products/?page='+p);if(generation===loadGeneration.current){setItems(d.results);setNext(Boolean(d.next));}}
+ useEffect(()=>{loadGeneration.current++;setItems([]);setMerchants([]);setMerchant(0);reset();setAuth(identity.authenticated)},[identity.username,identity.authenticated]);
  useEffect(()=>{session().then(d=>setAuth(d.authenticated)).catch(e=>setMessage(e.message)).finally(()=>setReady(true))},[]);
- useEffect(()=>{if(!auth)return;read('/api/v1/merchant/').then(d=>{setMerchants(d.results);setMerchant(d.results[0]?.id||0)}).catch(e=>setMessage(e.message))},[auth]);
+ useEffect(()=>{if(!auth)return;let active=true;read('/api/v1/merchant/').then(d=>{if(active){setMerchants(d.results);setMerchant(d.results[0]?.id||0)}}).catch(e=>{if(active)setMessage(e.message)});return()=>{active=false}},[auth,identity.username]);
  useEffect(()=>{if(merchant)load(merchant,page).catch(e=>setMessage(e.message));else setItems([])},[merchant,page]);
  useEffect(()=>{if(editor)nameInput.current?.focus()},[editor]);
  function reset(){setEditor(false);setEditing(null);setForm(blank);setImage(null);}
- function create(){reset();setEditor(true);nameInput.current?.focus()}
+ function create(){reset();if(merchants.find(m=>m.id===merchant)?.kind==='care')setForm({...blank,category:'care'});setEditor(true);nameInput.current?.focus()}
  function edit(i:Item){setEditor(true);nameInput.current?.focus();setEditing(i);setForm({name:i.name,description:i.description,category:i.category,price_kobo:i.price_kobo,stock:i.stock,active:i.active});setImage(null);}
  async function save(){setBusy(true);setMessage('');try{const base='/api/v1/merchant/'+merchant+'/products/';let item=await write(editing?base+editing.id+'/':base,editing?'PATCH':'POST',editing?{...form,version:editing.version}:form);setEditing(item);if(image){const d=new FormData();d.append('image',image);d.append('version',String(item.version));item=await write(base+item.id+'/image/','POST',d);}reset();await load(merchant,page);setMessage('Product saved.')}catch(e){setMessage((e as Error).message);await load(merchant,page).catch(()=>{});}finally{setBusy(false)}}
  async function signIn(){setBusy(true);try{await write('/api/v1/session/','POST',{username,password});setAuth(true);setPassword('');setMessage('')}catch(e){setMessage((e as Error).message)}finally{setBusy(false)}}
@@ -31,6 +37,8 @@ export default function MerchantWorkspace(){
     </form>
    </OpsPanel>:
   <>
+   <MerchantApplication key={identity.username||'anonymous'}/>
+   {merchant>0&&<MerchantCentre key={String(identity.username)+merchant} id={merchant}/>}
    <OpsPanel title="Your shop" actions={<a className="document-link" href="/services">Bundles &amp; sourcing quotes</a>}>
     {merchants.length===1?<div className="ops-merchant-heading"><strong>{merchants[0].name}</strong></div>:merchants.length>1&&<div className="ops-controls">
      <label>Merchant<select value={merchant} onChange={e=>{setItems([]);setMerchant(Number(e.target.value));setPage(1);reset()}}>
@@ -58,7 +66,7 @@ export default function MerchantWorkspace(){
       <div className="ops-fields">
        <label className="ops-wide">Product name<input id="ops-product-name" ref={nameInput} required maxLength={160} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
        <label className="ops-wide">Description<textarea maxLength={2000} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
-       <label>Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{['eats','essentials','packs','care','academic'].map(c=><option key={c}>{c}</option>)}</select></label>
+       <label>Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{['eats','essentials','packs','care','academic'].filter(c=>{const kind=merchants.find(m=>m.id===merchant)?.kind;return kind==='eats'?c==='eats':kind==='care'?c!=='eats':true}).map(c=><option key={c}>{c}</option>)}</select></label>
        <label>Price (naira)<input required type="number" min="0.01" max="10000000" step="0.01" value={form.price_kobo/100} onChange={e=>setForm({...form,price_kobo:Math.round(Number(e.target.value)*100)})}/></label>
        <label>Stock<input required type="number" min="0" max="1000000" value={form.stock} onChange={e=>setForm({...form,stock:Number(e.target.value)})}/></label>
        <label className="ops-check"><input type="checkbox" checked={form.active} onChange={e=>setForm({...form,active:e.target.checked})}/> Published</label>

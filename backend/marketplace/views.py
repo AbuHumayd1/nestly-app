@@ -1,3 +1,5 @@
+from contextlib import nullcontext
+from .cache import public_fill_lock
 import hashlib
 import json
 from django.core.cache import caches
@@ -16,6 +18,7 @@ from accounts.permissions import has_campus_role
 from campuses.models import Campus
 from .models import Merchant, Product, Nomination
 from .media import sanitize_image
+from .trading import is_accepting
 from django.core.files.storage import default_storage
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework import serializers
@@ -65,19 +68,22 @@ class PublicList(View):
         key = hashlib.sha256(json.dumps(params_key).encode()).hexdigest()
         cache = caches["public_catalogue"]
         data = cache.get(key) if cacheable else None
-        if data is None:
-            try:
-                results = Paginator(self.rows(request, **kwargs), min(size, 48)).page(page)
-            except InvalidPage:
-                return JsonResponse({"detail": "Invalid page"}, status=404)
-            except ValidationError as exc:
-                return JsonResponse(exc.detail, status=400)
-            data = {"count": results.paginator.count,
-                    "next": results.next_page_number() if results.has_next() else None,
-                    "previous": results.previous_page_number() if results.has_previous() else None,
-                    "results": self.serialize_rows(results.object_list)}
-            if cacheable and not any("?" in (row.get("image") or "") for row in data["results"]):
-                cache.set(key, data, timeout=2)
+        with public_fill_lock(key) if data is None and cacheable else nullcontext():
+            if data is None and cacheable:
+                data = cache.get(key)  # A preceding reader may have filled it.
+            if data is None:
+                try:
+                    results = Paginator(self.rows(request, **kwargs), min(size, 48)).page(page)
+                except InvalidPage:
+                    return JsonResponse({"detail": "Invalid page"}, status=404)
+                except ValidationError as exc:
+                    return JsonResponse(exc.detail, status=400)
+                data = {"count": results.paginator.count,
+                        "next": results.next_page_number() if results.has_next() else None,
+                        "previous": results.previous_page_number() if results.has_previous() else None,
+                        "results": self.serialize_rows(results.object_list)}
+                if cacheable and not any("?" in (row.get("image") or "") for row in data["results"]):
+                    cache.set(key, data, timeout=2)
         def link(number):
             params = request.GET.copy()
             params["page"] = number
@@ -119,7 +125,7 @@ class PublicMerchant(View):
         if categories is not None:
             qs = qs.filter(products__active=True, products__category__in=categories).distinct()
         merchant = get_object_or_404(qs, pk=pk)
-        return JsonResponse({"id": merchant.pk, "name": merchant.name, "campus": merchant.campus_id, "featured": merchant.featured})
+        return JsonResponse({"id": merchant.pk, "name": merchant.name, "campus": merchant.campus_id, "featured": merchant.featured,"description":merchant.description,"kind":merchant.kind,"preparation_minutes":merchant.preparation_minutes,"open_now":is_accepting(merchant)})
 
 def visible_products(slug):
     return Product.objects.filter(merchant__campus__slug=slug, merchant__campus__active=True,
@@ -140,7 +146,7 @@ class PublicProduct(View):
         return JsonResponse({"id": p.pk, "name": p.name, "description": p.description,
             "category": p.category, "price_kobo": p.price_kobo, "merchant": p.merchant_id,
             "merchant_name": p.merchant.name, "featured": p.merchant.featured,
-            "image": default_storage.url(p.image.name) if p.image else None, "available": p.stock > 0})
+            "image": default_storage.url(p.image.name) if p.image else None, "available": p.stock > 0 and is_accepting(p.merchant)})
 
 class PublicProducts(PublicList):
     def serialize_rows(self, rows):
@@ -150,7 +156,8 @@ class PublicProducts(PublicList):
         return data
 
     def rows(self, request, slug):
-        qs = visible_products(slug).filter(stock__gt=0)
+        from .trading import trading_condition
+        qs = visible_products(slug).filter(stock__gt=0).filter(trading_condition('merchant__','merchant_id'))
         merchant = request.GET.get("merchant")
         if merchant:
             try:
@@ -195,6 +202,8 @@ class ManageProducts(generics.ListCreateAPIView):
     pagination_class = Pages
     def get_queryset(self):
         return Product.objects.filter(merchant=owned_merchant(self.request, self.kwargs["pk"])).order_by("id")
+    def get_serializer_context(self):
+        context=super().get_serializer_context();context['merchant']=owned_merchant(self.request,self.kwargs['pk']);return context
     def perform_create(self, serializer):
         serializer.save(merchant=owned_merchant(self.request, self.kwargs["pk"]))
 
@@ -205,7 +214,7 @@ class UpdateProduct(APIView):
             product = get_object_or_404(Product.objects.select_for_update(), pk=product_id, merchant=merchant)
             if type(request.data.get("version")) is not int or request.data["version"] != product.version:
                 return Response({"detail": "Catalogue changed; refresh before saving."}, status=status.HTTP_409_CONFLICT)
-            serializer = ManageProductSerializer(product, data=request.data, partial=True)
+            serializer = ManageProductSerializer(product, data=request.data, partial=True,context={"merchant":merchant})
             serializer.is_valid(raise_exception=True)
             serializer.save(version=product.version+1)
             return Response(serializer.data)

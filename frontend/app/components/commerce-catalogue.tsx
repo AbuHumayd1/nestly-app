@@ -47,6 +47,8 @@ export function CatalogueContent({initialCategory='',merchant,domain=''}:{initia
      <div><h1>{title}</h1>{merchant?.featured&&<span className="hcd-product-badge"><Icon name="heart" size={13}/>Campus favourite</span>}</div>
      {!domain&&!initialCategory&&!merchant&&<Link href={campus?'/eats?campus='+encodeURIComponent(campus):'/eats'} className="market-eats-link">Nestly Eats <Icon size={16}/></Link>}
     </div>
+    {merchant?.description&&<p>{merchant.description}</p>}
+    {merchant&&typeof merchant.open_now==='boolean'&&<p role="status">{merchant.open_now?'Accepting orders':'Closed for new orders'}{merchant.open_now&&merchant.preparation_minutes?` · Usually ready in ${merchant.preparation_minutes} minutes`:''}</p>}
     <div className="market-discovery">
      <CampusPicker locked={Boolean(merchant)}/>
      <label className="commerce-search"><Icon name="search" size={20}/><span className="sr-only">Search</span><input aria-label="Search" placeholder={eats?'Search meals or kitchens':domain==='care'?'Search Care products':'Search products'} maxLength={100} value={q} onChange={e=>{setQ(e.target.value);setPage(1)}}/>{q&&<button type="button" aria-label="Clear search" onClick={()=>{setQ('');setPage(1)}}>×</button>}</label>

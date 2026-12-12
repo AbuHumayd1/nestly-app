@@ -21,6 +21,11 @@ test('campus favourites and nomination',async({page})=>{
  await expect(page.locator('.commerce-nomination').getByRole('status')).toHaveText('Nomination submitted.');
 });
 test('merchant can edit stock using versioned request',async({page})=>{
+ await page.route('**/api/v1/campuses/',r=>r.fulfill({json:{results:[]}}));
+ await page.route('**/api/v1/merchant/applications/',r=>r.fulfill({json:{results:[]}}));
+ await page.route('**/api/v1/merchant/1/profile/',r=>r.fulfill({json:{name:'Local Seller',description:'',version:1,accepting_orders:true,schedule_enabled:false,preparation_minutes:20,hours:[]}}));
+ await page.route('**/api/v1/merchant/1/orders/',r=>r.fulfill({json:{results:[]}}));
+ await page.route('**/api/v1/merchant/1/dashboard/',r=>r.fulfill({json:{gross_product_sales_kobo:0,orders:0,units:0,net_recognized_earnings_kobo:0,note:'Simulation only.'}}));
  await page.route('**/api/v1/session/',r=>r.fulfill({json:{authenticated:true,csrf:'test'}}));
  await page.route('**/api/v1/merchant/',r=>r.fulfill({json:{results:[{id:1,name:'Local Seller'}]}}));
  const item={id:1,name:'Rice',description:'Meal',category:'eats',price_kobo:125000,stock:5,active:true,version:1,image:null};
