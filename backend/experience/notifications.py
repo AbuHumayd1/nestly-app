@@ -66,7 +66,7 @@ def gift_notice(sender,instance,created,**kwargs):
 @receiver(post_save,sender=Sponsorship,dispatch_uid='experience_family_notice')
 def family_notice(sender,instance,**kwargs):
     if instance.state=='invited':enqueue(instance.sponsor_id,instance.order.campus_id,f'family:{instance.pk}:invited','Family order invitation','Review the amount and choose whether to consent.','/family')
-    elif instance.state=='consented':enqueue(instance.order.customer_id,instance.order.campus_id,f'family:{instance.pk}:consented','Family consent recorded','Your family sponsor has consented to the order.','/family')
+    elif instance.state=='accepted':enqueue(instance.order.customer_id,instance.order.campus_id,f'family:{instance.pk}:consented','Family consent recorded','Your family sponsor has consented to the order.','/family')
 
 @receiver(post_save,sender=Settlement,dispatch_uid='experience_statement_notice')
 def statement_notice(sender,instance,**kwargs):
