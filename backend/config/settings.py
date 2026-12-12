@@ -101,3 +101,5 @@ CACHES = {
     "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "nestly-default"},
     "public_catalogue": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "nestly-public-catalogue", "TIMEOUT": 2, "OPTIONS": {"MAX_ENTRIES": 512}},
 }
+
+INSTALLED_APPS += ["experience"]

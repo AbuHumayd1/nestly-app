@@ -104,3 +104,56 @@ def test_concurrent_runner_assignment(setup_delivery):
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sorted(pool.map(assign,deliveries))==["assigned","conflict"]
     assert Delivery.objects.filter(runner=runner,state="assigned").count()==1
+
+
+def test_delivery_queue_campus_filter_only_narrows_authorised_records(setup_delivery):
+    from delivery.services import request_delivery
+    users,campus,point,order=setup_delivery
+    record_verified_event(order.payment.reference,'queue-campus-payment',10000,'NGN')
+    request_delivery(users['customer'],order.pk,point.pk)
+    c=APIClient();c.force_authenticate(users['customer'])
+    url='/api/v1/deliveries/'
+    response=c.get(url+'?campus='+campus.slug)
+    assert response.status_code==200 and response.json()['count']==1
+    assert response['Cache-Control']=='private, no-store'
+    assert c.get(url+'?campus=unassigned').json()['count']==0
+    assert c.get(url+'?campus=invalid%20slug').status_code==400
+    c.force_authenticate(users['outsider']);assert c.get(url+'?campus='+campus.slug).json()['count']==0
+
+
+def test_precollection_incident_pauses_without_faking_delivery_and_has_immutable_history(setup_delivery):
+    from delivery.services import request_delivery,transition
+    from experience.models import SupportCase,AuditEvent
+    from django.db import transaction,DatabaseError
+    users,campus,point,order=setup_delivery
+    record_verified_event(order.payment.reference,'incident-test-paid',10000,'NGN')
+    delivery,_=request_delivery(users['customer'],order.pk,point.pk)
+    transition(users['merchant'],delivery.pk,'prepare',1);transition(users['merchant'],delivery.pk,'ready',2)
+    runner=Runner.objects.create(user=users['runner'],campus=campus,verified=True,available=True)
+    transition(users['operations'],delivery.pk,'assign',3,runner.pk)
+    client=APIClient();client.force_authenticate(users['runner']);payload={'campus':campus.slug,'kind':'incident','delivery':delivery.pk,'body':'Collection point is inaccessible.','key':str(uuid.uuid4())}
+    result=client.post('/api/v1/experience/cases/',payload,format='json');assert result.status_code==201
+    assert client.post('/api/v1/experience/cases/',payload,format='json').status_code==200
+    assert client.post('/api/v1/experience/cases/',{**payload,'body':'Changed'},format='json').status_code==409
+    pk=result.json()['id'];delivery.refresh_from_db();assert delivery.state=='assigned' and delivery.version==4
+    assert client.post(f'/api/v1/deliveries/{delivery.pk}/',{'action':'accept','version':4},format='json').status_code==409
+    assert client.get(f'/api/v1/deliveries/{delivery.pk}/').json()['incident_open'] is True
+    assert client.get(f'/api/v1/campuses/{campus.slug}/runner-summary/').json()['recognized_kobo']==0
+    client.force_authenticate(users['outsider']);assert client.get(f'/api/v1/experience/cases/{pk}/').status_code==404
+    client.force_authenticate(users['operations']);assert client.post(f'/api/v1/experience/cases/{pk}/',{'action':'resolve','body':'Access restored after checking with security.','version':1},format='json').status_code==200
+    delivery.refresh_from_db();assert delivery.state=='assigned' and delivery.version==4
+    client.force_authenticate(users['runner']);assert client.post(f'/api/v1/deliveries/{delivery.pk}/',{'action':'accept','version':4},format='json').status_code==200
+    with pytest.raises(DatabaseError),transaction.atomic():AuditEvent.objects.all().update(action='rewritten')
+    with pytest.raises(DatabaseError),transaction.atomic():SupportCase.objects.filter(pk=pk).update(body='rewritten')
+    assert SupportCase.objects.count()==1
+
+
+def test_support_resolution_is_scoped_independent_and_versioned(setup_delivery):
+    users,campus,point,order=setup_delivery;client=APIClient();client.force_authenticate(users['operations'])
+    data={'campus':campus.slug,'kind':'support','body':'Please check campus opening information.','key':str(uuid.uuid4())}
+    row=client.post('/api/v1/experience/cases/',data,format='json');assert row.status_code==201;url=f"/api/v1/experience/cases/{row.json()['id']}/"
+    assert client.post(url,{'action':'resolve','body':'Cannot self review.','version':1},format='json').status_code==403
+    other=get_user_model().objects.create_user(username='independent-support-ops');RoleAssignment.objects.create(user=other,campus=campus,role='operations');client.force_authenticate(other)
+    assert client.post(url,{'action':'resolve','body':'Checked campus information.','version':2},format='json').status_code==409
+    assert client.post(url,{'action':'resolve','body':'Checked campus information.','version':1},format='json').status_code==200
+    assert client.post(url,{'action':'message','body':'Late message'},format='json').status_code==409

@@ -21,3 +21,5 @@ urlpatterns.insert(0,path('api/v1/',include('extended.urls')))
 from django.conf.urls.static import static
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+urlpatterns.insert(0,path('api/v1/',include('experience.urls')))

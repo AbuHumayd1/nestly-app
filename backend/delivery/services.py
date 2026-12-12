@@ -51,6 +51,8 @@ def transition(user,delivery_id,action,version,runner_id=None,note=""):
         raise PermissionDenied()
     if o.refunds.filter(state__in=["requested","simulated"]).exists():
         raise Conflict("Delivery is suspended during refund review or after refund.")
+    if action in ('assign','accept','pickup','confirm') and o.support_cases.filter(kind='incident',state='open').exists():
+        raise Conflict('Delivery paused until campus operations resolves the incident.')
     if version!=d.version:
         raise Conflict("Refresh delivery before updating.")
     if not o.campus.internal_runner_allowed and action in ("assign","accept","pickup"):
@@ -141,6 +143,9 @@ def assign_batch(user,versions,runner_id):
         raise Conflict("Batch contains an order under refund review.")
     if DeliveryQuote.objects.filter(order_id__in=[d.order_id for d in rows],mode="saver").count()!=len(rows):
         raise Conflict("Only Saver orders may be grouped.")
+    from experience.models import SupportCase
+    if SupportCase.objects.filter(order_id__in=[d.order_id for d in rows],kind='incident',state='open').exists():
+        raise Conflict('Batch contains an unresolved incident.')
     runner=get_object_or_404(Runner.objects.select_for_update(),pk=runner_id,campus=campus,verified=True,available=True,user__is_active=True)
     if not has_campus_role(runner.user,campus.pk,"runner") or Delivery.objects.filter(runner=runner,state__in=BUSY).exists() or DeliveryBatch.objects.filter(runner=runner,active=True).exists():
         raise Conflict("Runner unavailable.")
