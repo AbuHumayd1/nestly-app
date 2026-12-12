@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q,Exists,OuterRef
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers,generics
 from rest_framework.views import APIView
@@ -25,13 +25,15 @@ class RunnerSerializer(serializers.ModelSerializer):
         fields=("id","username","campus","verified","available")
 
 class DeliverySerializer(serializers.ModelSerializer):
+    incident_open=serializers.BooleanField(read_only=True,default=False)
     point_name=serializers.CharField(source="point.name")
     mode=serializers.CharField(source="order.delivery_quote.mode",default="legacy",read_only=True)
     class Meta:
         model=Delivery
-        fields=("id","order","point","point_name","runner","batch","mode","state","version","updated_at")
+        fields=("id","order","point","point_name","runner","batch","mode","state","version","updated_at","incident_open")
 
 def scoped(user):
+    from experience.models import SupportCase
     roles=RoleAssignment.objects.filter(user=user,campus__active=True)
     return Delivery.objects.filter(
         Q(order__customer=user,order__campus_id__in=roles.filter(role="customer").values("campus_id"))|
@@ -39,7 +41,7 @@ def scoped(user):
         Q(order__merchant__owner=user,order__campus_id__in=roles.filter(role="merchant").values("campus_id"))|
         Q(runner__user=user,order__campus_id__in=roles.filter(role="runner").values("campus_id"))|
         Q(order__campus_id__in=roles.filter(role="operations").values("campus_id"))
-    ).select_related("point","order__delivery_quote").order_by("-updated_at","id")
+    ).annotate(incident_open=Exists(SupportCase.objects.filter(order_id=OuterRef('order_id'),kind='incident',state='open'))).select_related("point","order__delivery_quote").order_by("-updated_at","id")
 
 class DeliveryInput(serializers.Serializer):
     order=serializers.UUIDField()
@@ -67,7 +69,9 @@ class DeliveryDetail(PrivateDeliveryResponse,APIView):
     def get(self,request,pk):
         d=get_object_or_404(scoped(request.user),pk=pk)
         data=DeliverySerializer(d).data
-        data["history"]=list(d.events.order_by("id").values("action","state","created_at"))
+        data['merchant_name']=d.order.merchant.name
+        data['items']=list(d.order.lines.values('name','quantity'))
+        data["history"]=list(d.events.order_by("id").values("action","state","created_at","note"))
         return Response(data)
     def post(self,request,pk):
         get_object_or_404(scoped(request.user),pk=pk)
