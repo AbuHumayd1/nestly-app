@@ -1,11 +1,13 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {read,write} from '../lib/session';
+import AccountWorkspace,{useAccountIO} from '../components/account-workspace';
 import {LifeEmpty,LifeHero,LifeLink,LifeSection,lifeState} from '../components/life-journey';
 type Campus={slug:string;name:string};
 type Rewards={code:string;points:number;entries:{id:number;kind:string;points:number}[];note:string};
 type Ambassador={id:number;state:string;username:string;campus:string;can_review:boolean;verified_referrals:number;test_points:number};
-export default function Rewards(){
+export default function Rewards(){return <AccountWorkspace title="Rewards & community" path="/rewards" content={RewardsRecords}/>}
+function RewardsRecords(){
+ const {read,write}=useAccountIO();
  const [data,setData]=useState<Rewards|null>(null),[campuses,setCampuses]=useState<Campus[]>([]),[campus,setCampus]=useState(''),[code,setCode]=useState(''),[ambassadors,setAmbassadors]=useState<Ambassador[]>([]),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  async function load(){setData(await read('/api/v1/rewards/'));setAmbassadors((await read('/api/v1/ambassadors/')).results)}
  useEffect(()=>{load().catch(()=>setMessage('Sign in to view rewards.'));read('/api/v1/campuses/').then(d=>{setCampuses(d.results);const saved=localStorage.getItem('nestly-delivery-campus');setCampus(d.results.some((c:Campus)=>c.slug===saved)?saved:d.results[0]?.slug||'')}).catch(()=>{})},[]);
