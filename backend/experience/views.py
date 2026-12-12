@@ -24,12 +24,21 @@ class CaseInput(StrictInput):
 def case_data(row,details=False,viewer=None):
     result={'id':row.pk,'campus':row.campus.slug,'kind':row.kind,'body':row.body,'order':str(row.order_id) if row.order_id else None,'delivery':row.delivery_id,'origin_state':row.origin_state,'state':row.state,'version':row.version,'resolution':row.resolution,'created_at':row.created_at}
     result['can_resolve']=bool(viewer and row.reporter_id!=viewer.pk and has_campus_role(viewer,row.campus_id,'operations'))
-    if details:result['messages']=list(row.messages.order_by('pk').values('id','body','created_at'))
+    if details:result['messages']=[{'id':message.pk,'body':message.body,'created_at':message.created_at,'from_reporter':message.actor_id==row.reporter_id} for message in row.messages.order_by('pk')]
     return result
+class CaseFilter(StrictInput):
+    campus=serializers.SlugField(max_length=100,required=False)
+    state=serializers.ChoiceField(choices=['open','resolved'],required=False)
+    kind=serializers.ChoiceField(choices=['support','dispute','incident'],required=False)
+    order=serializers.UUIDField(required=False)
+    page=serializers.IntegerField(min_value=1,required=False)
 class Cases(PrivateView):
     def get(self,request):
-        rows=cases_for(request.user)
-        if request.query_params.get('campus'):rows=rows.filter(campus__slug=request.query_params['campus'])
+        filters=CaseFilter(data=request.query_params.dict());filters.is_valid(raise_exception=True);data=filters.validated_data;rows=cases_for(request.user)
+        if data.get('campus'):rows=rows.filter(campus__slug=data['campus'])
+        for field in ['state','kind','order']:
+            if field in data:rows=rows.filter(**{field:data[field]})
+        if data.get('state')=='open':rows=rows.order_by('created_at','pk')
         pager=Pages();return pager.get_paginated_response([case_data(r,viewer=request.user) for r in pager.paginate_queryset(rows,request)])
     def post(self,request):
         s=CaseInput(data=request.data);s.is_valid(raise_exception=True);row,created=open_case(request.user,s.validated_data);return Response(case_data(row,viewer=request.user),status=201 if created else 200)
