@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q,Avg,Count
 from django.core.files.storage import default_storage
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -50,10 +50,19 @@ class RepeatPreview(PrivateView):
         return Response({'campus':{'id':order.campus_id,'name':order.campus.name,'slug':order.campus.slug},'items':items,'unavailable':unavailable,'can_feedback':may_feedback(request.user,order) and not Feedback.objects.filter(order=order).exists(),'note':'Current prices and availability. Review your cart and choose delivery and family permissions again.'})
 class FeedbackInput(StrictInput):
     order=serializers.UUIDField();rating=serializers.IntegerField(min_value=1,max_value=5);body=serializers.CharField(max_length=500,allow_blank=True,required=False)
+class FeedbackFilter(StrictInput):
+    campus=serializers.SlugField(max_length=100,required=False)
+    rating=serializers.IntegerField(min_value=1,max_value=5,required=False)
+    page=serializers.IntegerField(min_value=1,required=False)
 class Feedbacks(PrivateView):
     def get(self,request):
         managed=RoleAssignment.objects.filter(user=request.user,role='operations',campus__active=True).values('campus_id');memberships=RoleAssignment.objects.filter(user=request.user,campus__active=True).values('campus_id')
-        rows=Feedback.objects.filter(Q(author=request.user,order__campus_id__in=memberships)|Q(order__campus_id__in=managed)).order_by('-pk').values('id','order_id','rating','body','created_at');pager=Pages();return pager.get_paginated_response(list(pager.paginate_queryset(rows,request)))
+        filters=FeedbackFilter(data=request.query_params.dict());filters.is_valid(raise_exception=True);data=filters.validated_data
+        rows=Feedback.objects.filter(Q(author=request.user,order__campus_id__in=memberships)|Q(order__campus_id__in=managed)).order_by('-pk')
+        if 'campus' in data:rows=rows.filter(order__campus__slug=data['campus'])
+        if 'rating' in data:rows=rows.filter(rating=data['rating'])
+        summary=rows.aggregate(count=Count('pk'),average_rating=Avg('rating'))
+        pager=Pages();result=pager.get_paginated_response(list(pager.paginate_queryset(rows.values('id','order_id','rating','body','created_at'),request)));result.data['summary']=summary;return result
     @transaction.atomic
     def post(self,request):
         s=FeedbackInput(data=request.data);s.is_valid(raise_exception=True);data=s.validated_data;order=get_object_or_404(Order.objects.select_for_update(of=('self',)).select_related('payment'),pk=data['order'])

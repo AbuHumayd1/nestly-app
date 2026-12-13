@@ -69,6 +69,14 @@ def test_delivery_lifecycle(setup_delivery):
     assert c.post('/api/v1/experience/feedback/',feedback,format='json').status_code==200
     assert c.post('/api/v1/experience/feedback/',{**feedback,'rating':4},format='json').status_code==409
     with pytest.raises(DatabaseError),transaction.atomic():Feedback.objects.filter(order=order).update(rating=1)
+    feedback_url='/api/v1/experience/feedback/'
+    assert c.get(feedback_url,{'campus':campus.slug}).json()['summary']=={'count':1,'average_rating':5.0}
+    login('operations');report=c.get(feedback_url,{'campus':campus.slug}).json();assert report['count']==1 and 'author' not in report['results'][0]
+    assert c.get(feedback_url,{'rating':1}).json()['count']==0
+    assert c.get(feedback_url,{'campus':'other-campus'}).json()['count']==0
+    assert c.get(feedback_url,{'rating':6}).status_code==400
+    assert c.get(feedback_url,{'extra':'field'}).status_code==400
+    login('outsider');assert c.get(feedback_url,{'campus':campus.slug}).json()['summary']['count']==0
     login("outsider")
     assert c.get(url).status_code==404
 
